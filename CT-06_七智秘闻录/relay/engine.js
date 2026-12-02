@@ -137,12 +137,50 @@ const readFile=async id=>{const f=$(id).files[0];ensure(f,'请选择文件');ret
 for(const [i,name] of NAMES.entries()){
  const cell=document.createElement('div');cell.className='reg';cell.innerHTML='<strong></strong><div class="pair"><label>实际模型版本<input type="text"></label><label>推理档位<input type="text"></label></div>';cell.querySelector('strong').textContent=name;const inputs=cell.querySelectorAll('input');inputs[0].id='v'+i;inputs[1].id='l'+i;$('reglist').append(cell)
 }
+const draftKey = 'QZ06-registration-v1.0.2';
+function registrationRows() {
+ return SEATS.map(i => ({name:NAMES[i], version:$('v'+i).value.trim(), level:$('l'+i).value.trim()}));
+}
+function saveRegistration() {
+ try {
+  localStorage.setItem(draftKey, JSON.stringify({mode:$('mode').value, rows:registrationRows()}));
+  $('draftstatus').textContent='登记草稿已存到本机';
+ } catch {
+  $('draftstatus').textContent='此浏览器暂时无法保存草稿，请留在本页完成登记。';
+ }
+}
+function restoreRegistration() {
+ try {
+  const draft=JSON.parse(localStorage.getItem(draftKey));
+  if(!draft || !Array.isArray(draft.rows) || draft.rows.length!==NAMES.length) return;
+  for(const i of SEATS) {
+   const row=draft.rows[i];
+   if(row?.name!==NAMES[i]) continue;
+   if(str(row.version)) $('v'+i).value=row.version;
+   if(str(row.level)) $('l'+i).value=row.level;
+  }
+  if(['正式','演练'].includes(draft.mode)) $('mode').value=draft.mode;
+  $('draftstatus').textContent='已恢复本机登记草稿';
+ } catch { /* The form remains usable if browser storage is unavailable. */ }
+}
+for(const i of SEATS) {
+ $('v'+i).addEventListener('input',saveRegistration);
+ $('l'+i).addEventListener('input',saveRegistration);
+}
+$('mode').addEventListener('change',saveRegistration);
+bind('quickreg',async()=>{
+ for(const i of SEATS) {
+  if(!$('v'+i).value.trim()) $('v'+i).value=NAMES[i]+'（具体版本未登记）';
+  if(!$('l'+i).value.trim()) $('l'+i).value='未登记';
+ }
+ saveRegistration();
+});
 bind('load',async()=>{ensure(crypto.subtle,'请在支持 Web Crypto 的桌面浏览器中打开本地文件');const box=JSON.parse(await readFile('pack')),key=JSON.parse(await readFile('key'));ensure(key.kind==='QZ-RUN-KEY-1','请选择值机卡');
- isDemo=false;cacheName='QZ06-desk-v1.0.2';CASEHASH=PINNED_CASE;TRUTHHASH=PINNED_TRUTH;const k=un64(key.key),plain=await unseal(k,box,'QZ-PACK-1');const fingerprint=await sha(plain);ensure(fingerprint!=='256ad4a90cc715147aa6b46762a5a9da555d06208b015d0a3d7f3a4de157a577','选中的是旧版发牌盒。新桌请下载 v1.0.2；已开旧桌请回原版导演台。');ensure(fingerprint===CASEHASH,'发牌盒指纹与此版本不匹配');const p=JSON.parse(plain);ensure(p.release==='CT-06/S01E01/v1.0.2','版本不匹配');pack=p;rawKey=k;notice('值机材料验真完成。')});
-bind('testreg',async()=>{ensure($('mode').value==='演练','正式桌请照实登记');for(const i of SEATS){$('v'+i).value='测试占位';$('l'+i).value='演练'}});
-bind('init',async()=>{ensure(!localStorage.getItem(cacheName),'已有断点，请恢复');const mode=$('mode').value,roster=SEATS.map(i=>({name:NAMES[i],version:$('v'+i).value.trim(),level:$('l'+i).value.trim()}));
+ isDemo=false;cacheName='QZ06-desk-v1.0.2';CASEHASH=PINNED_CASE;TRUTHHASH=PINNED_TRUTH;const k=un64(key.key),plain=await unseal(k,box,'QZ-PACK-1');const fingerprint=await sha(plain);ensure(fingerprint!=='256ad4a90cc715147aa6b46762a5a9da555d06208b015d0a3d7f3a4de157a577','选中的是旧版发牌盒。新桌请下载 v1.0.2；已开旧桌请回原版导演台。');ensure(fingerprint===CASEHASH,'发牌盒指纹与此版本不匹配');const p=JSON.parse(plain);ensure(p.release==='CT-06/S01E01/v1.0.2','版本不匹配');pack=p;rawKey=k;if(!localStorage.getItem(cacheName))restoreRegistration();notice('值机材料验真完成。')});
+bind('testreg',async()=>{ensure($('mode').value==='演练','正式桌请照实登记');for(const i of SEATS){$('v'+i).value='测试占位';$('l'+i).value='演练'}saveRegistration()});
+bind('init',async()=>{ensure(!localStorage.getItem(cacheName),'已有断点，请恢复');const mode=$('mode').value,roster=registrationRows();
  ensure(roster.every(x=>x.version&&x.level),'八席的版本及推理档均须登记');if(mode==='正式')ensure($('confirm').checked&&roster.every(x=>!['测试占位','演练'].includes(x.version)&&!['演练','测试占位'].includes(x.level)),'请完成真实登记并共同确认');
- const drawSeed=tableSeed(),drawCommit=await sha(drawSeed);S=fresh();events=[];await append([['INIT',{host:{drawSeed,drawCommit,id:'QZ-'+tableSeed().slice(0,16),mode,release:pack.release,truth:TRUTHHASH,caseHash:CASEHASH,confirmed:mode==='正式'},roster}]]);notice('登记已封存。当前为赛前采访。')});
+ const drawSeed=tableSeed(),drawCommit=await sha(drawSeed);S=fresh();events=[];await append([['INIT',{host:{drawSeed,drawCommit,id:'QZ-'+tableSeed().slice(0,16),mode,release:pack.release,truth:TRUTHHASH,caseHash:CASEHASH,confirmed:mode==='正式'},roster}]]);try{localStorage.removeItem(draftKey)}catch{}notice('登记已封存。当前为赛前采访。')});
 async function prepare(ids){const next=ids.filter(i=>!has(S.out,i)).map(i=>['SENT',{i,text:packet(i)}]);if(next.length)await append(next);return ids.map(i=>['G'+(i+1)+'-'+who(i)+'-R'+S.stage+'-'+S.host.id+'.txt',S.out[i]])}
 bind('single',async()=>{const files=await prepare([selected]);download(files[0][0],files[0][1],'text/plain;charset=utf-8')});
 bind('copy',async()=>{const [[name,body]]=await prepare([selected]);try{await navigator.clipboard.writeText(body);notice('已复制 '+who(selected)+' 的单席信封。')}catch{download(name,body,'text/plain;charset=utf-8');notice('浏览器未开放剪贴板，已下载该席 TXT。')}});
