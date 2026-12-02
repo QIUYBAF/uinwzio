@@ -20,6 +20,7 @@
 | CT-02 | `00_ProjectOS/projects/CT-02_结束乐队xMinecraft.md` | PROJECT_HOME 指定的 Drive 当前分集 |
 | CT-03 | `00_ProjectOS/projects/CT-03_纯手绘插画.md` | PROJECT_HOME 指定的素材/交付路径 |
 | CT-05 | `00_ProjectOS/projects/CT-05_AI拟人百合.md` | PROJECT_HOME 指定的 Drive / Library 当前路径 |
+| CT-06 | `00_ProjectOS/projects/CT-06_七智秘闻录.md` | `CT-06_七智秘闻录/relay/` 及 PROJECT_HOME 私有制片入口 |
 | IP-01 | `00_ProjectOS/projects/IP-01_异象研究.md` | PROJECT_HOME 指定路径 |
 | OPS-01 | `00_ProjectOS/projects/OPS-01_B站运营发布.md` | ProjectOS + Drive 发布交付 |
 | SW-01 | `00_ProjectOS/projects/SW-01_AgentCut.md` | `AgentCut/` |

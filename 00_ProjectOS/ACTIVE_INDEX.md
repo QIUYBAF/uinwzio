@@ -13,6 +13,7 @@
 | CT-02 | 结束乐队×Minecraft | WAITING（仅低负担节拍卡备选；跨题材发布不等于Minecraft栏目恢复） | `projects/CT-02_结束乐队xMinecraft.md` |
 | CT-03 | 纯手绘 / 插画 | WAITING（普通过程视频暂停至2026-12-07） | `projects/CT-03_纯手绘插画.md` |
 | CT-05 | AI拟人百合 | WAITING（《异世界没有退款键》为私密稿；新图组只归档，不占制作位） | `projects/CT-05_AI拟人百合.md` |
+| CT-06 | 七智秘闻录 | WAITING（正式首期赛前准备完成，待共同确认开桌） | `projects/CT-06_七智秘闻录.md` |
 | IP-01 | 异象研究 | WAITING | `projects/IP-01_异象研究.md` |
 
 ## 未分配 ID 的当前工作
