@@ -135,7 +135,7 @@ for(const [i,name] of NAMES.entries()){
  const cell=document.createElement('div');cell.className='reg';cell.innerHTML='<strong></strong><div class="pair"><label>实际模型版本<input type="text"></label><label>推理档位<input type="text"></label></div>';cell.querySelector('strong').textContent=name;const inputs=cell.querySelectorAll('input');inputs[0].id='v'+i;inputs[1].id='l'+i;$('reglist').append(cell)
 }
 bind('load',async()=>{ensure(crypto.subtle,'请在支持 Web Crypto 的桌面浏览器中打开本地文件');const box=JSON.parse(await readFile('pack')),key=JSON.parse(await readFile('key'));ensure(key.kind==='QZ-RUN-KEY-1','请选择值机卡');
- isDemo=false;cacheName='QZ06-desk';CASEHASH=PINNED_CASE;TRUTHHASH=PINNED_TRUTH;const k=un64(key.key),plain=await unseal(k,box,'QZ-PACK-1');ensure(await sha(plain)===CASEHASH,'发牌盒指纹与此版本不匹配');const p=JSON.parse(plain);ensure(p.release==='CT-06/S01E01/v1.0','版本不匹配');pack=p;rawKey=k;notice('值机材料验真完成。')});
+ isDemo=false;cacheName='QZ06-desk';CASEHASH=PINNED_CASE;TRUTHHASH=PINNED_TRUTH;const k=un64(key.key),plain=await unseal(k,box,'QZ-PACK-1');ensure(await sha(plain)===CASEHASH,'发牌盒指纹与此版本不匹配');const p=JSON.parse(plain);ensure(p.release==='CT-06/S01E01/v1.0.1','版本不匹配');pack=p;rawKey=k;notice('值机材料验真完成。')});
 bind('testreg',async()=>{ensure($('mode').value==='演练','正式桌请照实登记');for(const i of SEATS){$('v'+i).value='测试占位';$('l'+i).value='演练'}});
 bind('init',async()=>{ensure(!localStorage.getItem(cacheName),'已有断点，请恢复');const mode=$('mode').value,roster=SEATS.map(i=>({name:NAMES[i],version:$('v'+i).value.trim(),level:$('l'+i).value.trim()}));
  ensure(roster.every(x=>x.version&&x.level),'八席的版本及推理档均须登记');if(mode==='正式')ensure($('confirm').checked&&roster.every(x=>!['测试占位','演练'].includes(x.version)&&!['演练','测试占位'].includes(x.level)),'请完成真实登记并共同确认');
