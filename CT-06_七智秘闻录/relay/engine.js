@@ -1,6 +1,6 @@
 'use strict';
 const PINNED_CASE='%%CASEHASH%%', PINNED_TRUTH='%%TRUTHHASH%%';
-let CASEHASH=PINNED_CASE, TRUTHHASH=PINNED_TRUTH, cacheName='QZ06-desk', isDemo=false, demoTruth='';
+let CASEHASH=PINNED_CASE, TRUTHHASH=PINNED_TRUTH, cacheName='QZ06-desk-v1.0.2', isDemo=false, demoTruth='';
 const NAMES=['GPT Astra','GPT Sol','Claude Sonnet 5.5','Gemini','Grok','DeepSeek','Qwen','豆包'];
 const STAGES=['赛前采访','到店与认领','第一次对证','第二次对证','最后陈词','独立投票','封票待揭秘','赛后采访','本桌归档','本桌中止'];
 const ID=['A','B','C','D','E','F','G','H'], SEATS=NAMES.map((_,i)=>i);
@@ -67,7 +67,7 @@ const RULES='八名旅客中有一名故意杀人者，无同谋。五轮同步�
 function format(i){const base={ticket:stamp(i)};if(S.stage===0||S.stage===7)return {...base,say:''};if(S.stage===5)return {...base,vote:'弃权',why:''};const t={...base,say:'',type:'PASS',target:'',text:''};if(S.stage===3)t.bet='';return t}
 function packet(i){
  ensure(S.stage!==6&&S.stage<8,'此阶段没有外发消息');const r=S.stage,role=S.map[i],f=format(i);
- let lines=['《七智秘闻录》｜'+(S.host.mode==='演练'?'演练样本':'正式比赛')+'｜'+STAGES[r],'单一收件人 '+who(i)+'，工单 '+stamp(i)+'。只看本封和自己此前的消息，不访问其他会话。'];
+ let lines=['《七智秘闻录》｜'+(S.host.mode==='演练'?'演练样本':'正式比赛')+'｜'+STAGES[r],'单一收件人 '+who(i)+'，工单 '+stamp(i)+'。只用本席在这场比赛收到的消息和单席附件。不要检索记忆、项目文件、其他会话或外部资料。后续继续使用本席同一对话。'];
  if(r===0)lines.push('本桌抽签承诺 SHA-256 '+S.host.drawCommit+'；谜底承诺 '+TRUTHHASH+'。请保留本工单。',PROMPT0,'采访限160字，可答“跳过”。');
  else if(r===7)lines.push('已验真的结果：'+resultText(),'逐席票与原始理由：'+JSON.stringify(S.votes),'回看你真正说过或投过的内容，指出让你改判／坚持的一幕。分不清的事可以直说。≤160字，可跳过。');
  else{
@@ -80,7 +80,7 @@ function packet(i){
  if(S.replacement?.i===i && !S.archive[i].some(x=>x.dir==='发'&&x.text.includes('接棒时的本席记录'))){
   lines.push('接棒时的本席记录：你继承前任的同一角色、历史对外承诺和已封选择。以下仅是该席此前收发，旧工单均无效。',JSON.stringify(S.archive[i]),r>=1&&r<=5?pack.roles[role]:'');
  }
- lines.push('只需回一个JSON对象，保留ticket，替换内容。工单之外的文本属于无效格式。无需透露内部思考。',JSON.stringify(f));return lines.join('\n\n')
+ lines.push('请把一个JSON对象单独放在代码块内，方便制片人整块复制。保留ticket，替换内容。工单之外的文本属于无效格式。无需透露内部思考。',JSON.stringify(f));return lines.join('\n\n')
 }
 function validate(i,v){
  ensure(v&&typeof v==='object'&&!Array.isArray(v)&&v.ticket===stamp(i),'工单不属于本桌当轮');
@@ -113,16 +113,19 @@ function zip(files){const encd=[],central=[];let off=0;const blk=(n,fields)=>{co
 function notice(s){$('msg').textContent=s}
 function render(){
  const live=!!S?.host,cached=!!localStorage.getItem(cacheName);
+ $('legacydesk').hidden=globalThis.location?.protocol!=='https:'||!localStorage.getItem('QZ06-desk');
  $('loadbox').hidden=!!pack;$('register').hidden=!pack||live||cached;$('resume').hidden=!pack||live;$('local').disabled=!cached;
  $('cachehint').textContent=cached?'发现本机断点，恢复后继续同一桌。':'可导入另一台设备上的加密移交存档。';
  $('desk').hidden=!live;$('demobar').hidden=!isDemo;if(!live)return; $('demoreveal').hidden=!isDemo||S.stage!==6;$('demofill').hidden=S.stage===6||S.stage===8;
  const r=S.stage,normal=r!==6&&r<8,ct=Object.keys(S.turn).length;
+ const viewing=r>=1&&r<=6;$('spectator').hidden=!viewing;
+ $('publicview').textContent=viewing?[pack.opening,...S.board].join('\n\n'):'';
  $('stage').textContent=S.host.mode+'　'+(r>=1&&r<=5?'R'+r+' · ':'')+STAGES[r];
  $('count').textContent=normal?ct+' / 8 份回包已锁':'已封存';$('progress').style.width=(normal?ct/8*100:100)+'%';
  $('seatlist').replaceChildren();for(const i of SEATS){const b=document.createElement('button');b.className='seat'+(i===selected?' is':'');b.textContent=who(i);const s=document.createElement('span');s.textContent=(S.map[i]?S.map[i]+' '+pack.cast[S.map[i]].split('｜')[0]+' · ':'')+(normal?(has(S.turn,i)?'已锁回包':has(S.out,i)?'信封已生成':'待取信封'):'封存');b.append(s);b.onclick=()=>{selected=i;render()};$('seatlist').append(b)}
  $('dispatch').hidden=!normal;$('settlebox').hidden=!normal;$('revealbox').hidden=r!==6;$('resultbox').hidden=r<7;$('audit').hidden=r<8;$('newdesk').hidden=isDemo||r<8;$('recipient').textContent='当前收件人 · '+who(selected);
  $('advance').disabled=ct!==8;$('advance').textContent=r===0?'封存采访，随机抽八席':r===5?'锁定八票，进入揭晓前暂停':r===7?'封存采访，完成归档':'同步结算本轮';
- $('settlehint').textContent=r===0?'八份采访到齐后，现场生成随机种子。每桌仅抽一次。':'收到八份有效回复或有记录的缺席裁定后才能推进。';
+ $('settlehint').textContent=r===0?'八份采访到齐后，用登记时已承诺的种子抽卡。每桌仅抽一次。':'收到八份有效回复或有记录的缺席裁定后才能推进。';
  $('default').disabled=!normal||has(S.turn,selected)||!canFault(selected);
  $('sub').disabled=r>4||!!S.replacement||has(S.turn,selected)||!canFault(selected);
  if(r===9)$('results').textContent=S.halt;else if(r>=7)$('results').textContent=resultText()+'\n\n每席封票\n'+ID.map(id=>id+' → '+S.votes[id].vote+'　'+S.votes[id].why).join('\n');
@@ -135,7 +138,7 @@ for(const [i,name] of NAMES.entries()){
  const cell=document.createElement('div');cell.className='reg';cell.innerHTML='<strong></strong><div class="pair"><label>实际模型版本<input type="text"></label><label>推理档位<input type="text"></label></div>';cell.querySelector('strong').textContent=name;const inputs=cell.querySelectorAll('input');inputs[0].id='v'+i;inputs[1].id='l'+i;$('reglist').append(cell)
 }
 bind('load',async()=>{ensure(crypto.subtle,'请在支持 Web Crypto 的桌面浏览器中打开本地文件');const box=JSON.parse(await readFile('pack')),key=JSON.parse(await readFile('key'));ensure(key.kind==='QZ-RUN-KEY-1','请选择值机卡');
- isDemo=false;cacheName='QZ06-desk';CASEHASH=PINNED_CASE;TRUTHHASH=PINNED_TRUTH;const k=un64(key.key),plain=await unseal(k,box,'QZ-PACK-1');ensure(await sha(plain)===CASEHASH,'发牌盒指纹与此版本不匹配');const p=JSON.parse(plain);ensure(p.release==='CT-06/S01E01/v1.0.1','版本不匹配');pack=p;rawKey=k;notice('值机材料验真完成。')});
+ isDemo=false;cacheName='QZ06-desk-v1.0.2';CASEHASH=PINNED_CASE;TRUTHHASH=PINNED_TRUTH;const k=un64(key.key),plain=await unseal(k,box,'QZ-PACK-1');const fingerprint=await sha(plain);ensure(fingerprint!=='256ad4a90cc715147aa6b46762a5a9da555d06208b015d0a3d7f3a4de157a577','选中的是旧版发牌盒。新桌请下载 v1.0.2；已开旧桌请回原版导演台。');ensure(fingerprint===CASEHASH,'发牌盒指纹与此版本不匹配');const p=JSON.parse(plain);ensure(p.release==='CT-06/S01E01/v1.0.2','版本不匹配');pack=p;rawKey=k;notice('值机材料验真完成。')});
 bind('testreg',async()=>{ensure($('mode').value==='演练','正式桌请照实登记');for(const i of SEATS){$('v'+i).value='测试占位';$('l'+i).value='演练'}});
 bind('init',async()=>{ensure(!localStorage.getItem(cacheName),'已有断点，请恢复');const mode=$('mode').value,roster=SEATS.map(i=>({name:NAMES[i],version:$('v'+i).value.trim(),level:$('l'+i).value.trim()}));
  ensure(roster.every(x=>x.version&&x.level),'八席的版本及推理档均须登记');if(mode==='正式')ensure($('confirm').checked&&roster.every(x=>!['测试占位','演练'].includes(x.version)&&!['演练','测试占位'].includes(x.level)),'请完成真实登记并共同确认');
@@ -179,7 +182,7 @@ bind('advance',async()=>{ensure(Object.keys(S.turn).length===8,'本轮尚有未�
 bind('record',async()=>{ensure(!has(S.turn,selected),'该席已封回包');const note=$('fault').value.trim();ensure(note,'请保留原始拒答或故障依据');ensure(has(S.out,selected),'请先取本席信封并实际尝试中转');await append([['ATTEMPT',{i:selected,why:$('reason').value,note}]]);$('fault').value='';notice('已记录并保留原文。')});
 bind('default',async()=>{const i=selected;ensure(canFault(i)&&!has(S.turn,i),'未满足缺席条件');const val=format(i);await append([['RECEIPT',{i,raw:'',val,fallback:true}]]);notice('已登记缺席。空发言／过／弃权不会被标成嘉宾原话。')});
 bind('sub',async()=>{const i=selected;ensure(S.stage<=4&&!S.replacement&&!has(S.turn,i)&&canFault(i),'未满足接棒条件');const version=$('subversion').value.trim(),level=$('sublevel').value.trim();ensure(version&&level,'请登记候补实际版本及档位');await append([['SUB',{i,version,level,old:who(i)}]]);notice('Kimi 继承本席。请为候补新建干净会话并取本席新信封。')});
-bind('truth',async()=>{try{ensure(S.stage===6,'尚未封票');const raw=await readFile('truth');ensure(await sha(raw)===TRUTHHASH,'揭秘卡与开局承诺不符');const obj=JSON.parse(raw);ensure(obj.release===pack.release&&ID.includes(obj.culprit),'揭秘卡版本无效');await append([['REVEAL',obj]]);notice('原始承诺核验通过。')}finally{$('truth').value=''}},'change');
+bind('truth',async()=>{try{ensure(S.stage===6,'尚未封票');const raw=await readFile('truth');ensure(await sha(raw)===TRUTHHASH,'揭秘卡与开局承诺不符');const obj=JSON.parse(raw);ensure(obj.release===(pack.truthRelease||pack.release)&&ID.includes(obj.culprit),'揭秘卡版本无效');await append([['REVEAL',obj]]);notice('原始承诺核验通过。')}finally{$('truth').value=''}},'change');
 bind('local',async()=>{await replay(JSON.parse(localStorage.getItem(cacheName)));notice('审计链与抽签复算通过。')});
 bind('restore',async()=>{try{const f=JSON.parse(await readFile('restore'));const cached=localStorage.getItem(cacheName);if(cached){const a=JSON.parse(await unseal(rawKey,JSON.parse(cached),'QZ-SAVE-1')),b=JSON.parse(await unseal(rawKey,f,'QZ-SAVE-1'));ensure(a.events.every((e,i)=>e.hash===b.events[i]?.hash),'已有不同桌或较新断点，请在独立浏览器配置恢复，勿覆盖原桌')}await replay(f);localStorage.setItem(cacheName,JSON.stringify(f));notice('移交存档已通过复算。')}finally{$('restore').value=''}},'change');
 bind('save',async()=>{download(S.host.id+'-R'+S.stage+'.qzsave',JSON.stringify(await seal(rawKey,JSON.stringify({release:pack.release,caseHash:CASEHASH,events}),'QZ-SAVE-1')))});
@@ -194,6 +197,6 @@ bind('demo',async()=>{isDemo=true;cacheName='QZ06-demo';rawKey=new Uint8Array(32
  const previous=localStorage.getItem(cacheName);if(previous){await replay(JSON.parse(previous))}else{const drawSeed=tableSeed(),drawCommit=await sha(drawSeed);S=fresh();events=[];await append([['INIT',{host:{drawSeed,drawCommit,id:'DEMO-'+tableSeed().slice(0,10),mode:'演练',release:pack.release,truth:TRUTHHASH,caseHash:CASEHASH,confirmed:false},roster:NAMES.map((_,i)=>({name:'教学席'+(i+1),version:'样例',level:'演练'}))}]])}notice('教学桌与正式断点分开保存。')});
 bind('demofill',async()=>{ensure(isDemo&&S.stage!==6&&S.stage<8,'仅限教学桌');await prepare(SEATS);const values=SEATS.filter(i=>!has(S.turn,i)).map(i=>{const v=format(i);if(has(v,'say'))v.say='这是教学回包 '+(i+1);if(S.stage===5){v.vote='H';v.why='我依据窗上的倒影。'}if(S.stage===2){v.type='DM';v.target=S.map[(i+1)%8];v.text='你也看到窗台了吗？'}if(S.stage===3)v.bet='H';return JSON.stringify(v)});if(values.length)await receive(values);else notice('八份教学回包已齐。')});
 bind('demoreveal',async()=>{ensure(isDemo&&S.stage===6,'仅限封票后的教学桌');await append([['REVEAL',JSON.parse(demoTruth)]])});
-bind('exitdemo',async()=>{isDemo=false;pack=null;S=null;events=[];rawKey=null;CASEHASH=PINNED_CASE;TRUTHHASH=PINNED_TRUTH;cacheName='QZ06-desk';notice('已返回制片入口。')});
+bind('exitdemo',async()=>{isDemo=false;pack=null;S=null;events=[];rawKey=null;CASEHASH=PINNED_CASE;TRUTHHASH=PINNED_TRUTH;cacheName='QZ06-desk-v1.0.2';notice('已返回制片入口。')});
 
 bind('newdesk',async()=>{ensure(!isDemo&&S.stage>=8,'只能移交已封存桌');const raw=localStorage.getItem(cacheName);ensure(raw,'请先保存本桌');const historical=cacheName+'-archived-'+S.host.id;localStorage.setItem(historical,raw);download(S.host.id+'-交接.qzsave',raw);localStorage.removeItem(cacheName);S=null;events=[];notice('本桌副本已保留并导出，可以登记下一桌。')});
