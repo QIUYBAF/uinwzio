@@ -74,7 +74,7 @@ function packet(i){
   lines.push('席位 '+role+' '+pack.cast[role]);
   if(r===1)lines.push('本桌抽签种子 '+S.seed+'。角色表 '+S.map.map((v,i)=>v+' '+who(i)).join('，')+'。',pack.opening,RULES,'仅你可见的角色手册',pack.roles[role]);
   lines.push('每轮的发言、出示和质询同步结算。今晚全部已公开资料：',S.board.join('\n')||'尚无。','你已持有的核验原件（只有主动出示才以原件身份上墙）：',S.owned[i].map(k=>pack.cards[k]).join('\n'),'本轮收到的私人回执：',S.inbox[i].filter(x=>x.r===r).map(x=>x.text).join('\n')||'无');
-  if(r<=4)lines.push('搜点：大厅（含临窗角）、录音间、照相亭（内廊）、柜台。DM以角色字母为目标，SHOW以持有的编号为目标。'+(r===4?'最后陈词中可指出疑点。本轮行动选SEARCH、DM、SHOW、PASS；单向私信或搜证结果会在R5投票前送达。':'一个行动或PASS；ASK以角色字母为目标。')+(r===3?'另可用bet密押一个角色或留空。':''));
+  if(r<=4)lines.push('SEARCH 的 target 填以下四个地点名之一：大厅、录音间、照相亭、柜台。临窗拍照角归大厅，内廊四格亭归照相亭。DM以角色字母为目标，SHOW以持有的编号为目标。'+(r===4?'最后陈词中可指出疑点。本轮行动选SEARCH、DM、SHOW、PASS；单向私信或搜证结果会在R5投票前送达。':'一个行动或PASS；ASK以角色字母为目标。')+(r===3?'另可用bet密押一个角色或留空。':''));
   else lines.push('独立封票。到齐后一起公布。不要把票写入任何公开发言。');
  }
  if(S.replacement?.i===i && !S.archive[i].some(x=>x.dir==='发'&&x.text.includes('接棒时的本席记录'))){
@@ -92,7 +92,13 @@ function validate(i,v){
  ensure(['PASS','ASK','DM','SEARCH','SHOW'].includes(v.type),'行动类型无效');
  if(S.stage===4)ensure(v.type!=='ASK','最后一轮讨论没有下一次公开答辩，请把疑点写入公开陈词');
  if(['ASK','DM'].includes(v.type))ensure(ID.includes(v.target)&&v.target!==S.map[i]&&v.text.trim(),'收件人或行动文字无效');
- else {ensure(v.text==='','该行动不接收附言');if(v.type==='PASS')ensure(!v.target,'PASS须空目标');if(v.type==='SEARCH')ensure(has(pack.routes,v.target),'搜点无效');if(v.type==='SHOW')ensure(S.owned[i].includes(v.target),'无权出示此编号');}
+ else {ensure(v.text==='','该行动不接收附言');if(v.type==='PASS')ensure(!v.target,'PASS须空目标');if(v.type==='SEARCH'){
+  const label=v.target.trim().replaceAll('(','（').replaceAll(')','）');
+  if(label==='大厅（含临窗角）')v.target='大厅';
+  else if(label==='照相亭（内廊）')v.target='照相亭';
+  else v.target=label;
+  ensure(has(pack.routes,v.target),'搜点无效。SEARCH 的 target 可填：'+Object.keys(pack.routes).join('、'));
+ }if(v.type==='SHOW')ensure(S.owned[i].includes(v.target),'无权出示此编号');}
  if(S.stage===3)ensure(['',...ID].includes(v.bet),'密押格式错误');
 }
 function resultText(){const m={};for(const {vote} of Object.values(S.votes))if(vote!=='弃权')m[vote]=(m[vote]||0)+1;
