@@ -1,6 +1,6 @@
 # ACTIVE INDEX — 跨项目状态板
 
-**UPDATED:** 2026-12-03
+**UPDATED:** 2026-12-04
 
 > **用途：调度与跨项目状态查看，不是已知项目任务的必读启动文件。**
 > 已知 Project ID 时直接读取对应 PROJECT_HOME；不知道 ID 时先用 `CODEX_ROUTER.md`。
@@ -12,7 +12,7 @@
 | CT-01 | 她们仍在旅行 | ACTIVE（《Last Camp》V4R完成待修16:9封面 / 待审） | `projects/CT-01_她们仍在旅行.md` |
 | CT-02 | 结束乐队×Minecraft | WAITING（仅低负担节拍卡备选；跨题材发布不等于Minecraft栏目恢复） | `projects/CT-02_结束乐队xMinecraft.md` |
 | CT-03 | 纯手绘 / 插画 | WAITING（手绘主线暂停至2026-12-07；真栖为代码插画实验完成待审） | `projects/CT-03_纯手绘插画.md` |
-| CT-05 | AI拟人百合 | WAITING（《异世界没有退款键》为私密稿；新图组只归档，不占制作位） | `projects/CT-05_AI拟人百合.md` |
+| CT-05 | AI拟人百合 | ACTIVE（《今晚只能双人休眠》V01 导读已出，待四角正式配音） | `projects/CT-05_AI拟人百合.md` |
 | CT-06 | 七智秘闻录 | ACTIVE / READY（赛前采访启动；正式赛未开始） | `projects/CT-06_七智秘闻录.md` |
 | IP-01 | 异象研究 | WAITING | `projects/IP-01_异象研究.md` |
 
