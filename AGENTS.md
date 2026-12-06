@@ -1,6 +1,6 @@
 # AGENTS.md — ProjectOS execution rules
 
-**UPDATED:** 2026-11-05
+**UPDATED:** 2026-12-07
 
 This repository is used by both ChatGPT and Codex. Treat ChatGPT cloud context and Codex/local session history as separate memory domains. Never assume another session already knows the current project state.
 
@@ -113,6 +113,7 @@ Meaningful changes require evidence/reason and must be recorded under `CHANGES`.
 - Run the smallest relevant test first; expand only if risk warrants it.
 - Reproducible cache/intermediate output is not permanent project memory.
 - New ideas default to INBOX/WAITING rather than becoming ACTIVE automatically.
+- Prefer the existing execution environment and reusable validated work. Routine tasks use the lightest adequate available model/effort consistent with the user's constraints; do not silently start additional chargeable work or repeat completed generation. Stop when acceptance and synchronization are verified. For resource routing, costly/repeated work or maintenance, follow `00_ProjectOS/AGENT_EXECUTION_CONTRACT.md` section 8.
 
 ## File lifecycle
 
@@ -121,6 +122,10 @@ Meaningful changes require evidence/reason and must be recorded under `CHANGES`.
 At completion, keep the minimum historical sufficient set: the current runnable source, current release/final deliverable, one rollback point only when needed, representative milestone output, concise development lessons, and irreplaceable source/licensing material. After verifying no ACTIVE reference, directly delete obsolete full-version copies, old builds/installers, duplicate archives/exports, stale previews/checkpoints/handoffs, caches, dependency directories, virtual environments, rejected outputs without reuse value, and reproducible intermediates. Archive only material with explicit historical, display, legal, or reproducibility value; uncertainty alone goes to NEEDS-HUMAN, not permanent hoarding.
 
 Maintenance tasks may perform verified low-risk deletions without per-file approval. It must not automatically delete the only irreplaceable source asset, the only final deliverable, current ACTIVE/CURRENT RELEASE dependencies, current runnable source, default branch/current release tag, or material whose ownership/reference status cannot be established. See `00_ProjectOS/STORAGE_AND_RETENTION.md`.
+
+## Transfer budget
+
+Before material file transfer or Drive synchronization, apply `00_ProjectOS/STORAGE_AND_RETENTION.md` section 7: use cloud-to-cloud or native platform operations for assets already in the cloud when available; transfer necessary local-only assets once to the canonical destination. Check cumulative local transfer and proxy-accounted volume against the documented approval thresholds. Unknown routes or sizes must not be presented as zero cost. Protect unsynced unique assets and do not download/re-upload or mirror directories by default. Record material transfer facts in SYNC_BACK, not a separate ledger.
 
 ## End-of-session protocol
 
