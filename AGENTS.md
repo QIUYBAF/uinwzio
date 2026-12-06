@@ -127,6 +127,8 @@ Maintenance tasks may perform verified low-risk deletions without per-file appro
 
 Before material file transfer or Drive synchronization, apply `00_ProjectOS/STORAGE_AND_RETENTION.md` section 7: use cloud-to-cloud or native platform operations for assets already in the cloud when available; transfer necessary local-only assets once to the canonical destination. Check cumulative local transfer and proxy-accounted volume against the documented approval thresholds. Unknown routes or sizes must not be presented as zero cost. Protect unsynced unique assets and do not download/re-upload or mirror directories by default. Record material transfer facts in SYNC_BACK, not a separate ledger.
 
+For a request to upload/review using the default procedure (「按默认规程上传审片」), follow the screening subsection of `00_ProjectOS/STORAGE_AND_RETENTION.md` section 7: existing private review site with a lightweight preview, private Drive fallback, Library for compact review notes and frames, and preserve the master. Verify the actual playback path and state estimated local traffic; no duplicate full-video uploads or implied publishing permission.
+
 ## End-of-session protocol
 
 Report and/or update:
