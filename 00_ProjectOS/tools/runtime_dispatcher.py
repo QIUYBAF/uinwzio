@@ -1,6 +1,6 @@
 """ProjectOS Runtime Dispatcher 1.0: pure routing, no external actions.
 Run with a JSON request from stdin or a file. 'available' means verified ready,
-not merely installed. A route is a plan, never an execution or authorization.
+not merely installed. Three.js is also verified per shot. A route is a plan, never an execution or authorization.
 """
 import argparse
 import json
@@ -8,12 +8,12 @@ import sys
 from pathlib import Path
 
 ENVIRONMENTS = {"chat", "work-cloud", "work-local", "codex-cloud", "codex-local", "unknown"}
-TOOLS = {"agentcut", "ffmpeg", "camera25d", "remotion", "blender", "blender_rig", "ai_video", "adobe", "capcut", "agentcut_asr"}
+TOOLS = {"agentcut", "ffmpeg", "camera25d", "remotion", "blender", "blender_rig", "ai_video", "adobe", "capcut", "agentcut_asr", "threejs"}
 SHOT_ROUTES = {
     "basic": (("ffmpeg",), ()),
     "spatial": (("camera25d", "blender"), ("ffmpeg",)),
     "motion_graphics": (("remotion",), ("agentcut",)),
-    "three_d": (("blender",), ()),
+    "three_d": (("blender", "threejs"), ()),
     "character_motion": (("blender_rig", "ai_video"), ()),
 }
 AUX_ROUTES = {
@@ -60,7 +60,12 @@ def route(request):
         if not isinstance(sid, str) or not sid or sid in ids or kind not in SHOT_ROUTES:
             raise ValueError("Each shot needs a unique nonempty id and known kind")
         ids.add(sid)
-        shots.append({"id": sid, "kind": kind, **choose(SHOT_ROUTES[kind], ready, approximate)})
+        # A generic WebGL check does not prove that a specific production scene renders.
+        scene_verified = shot.get("threejs_scene_verified", False)
+        if not isinstance(scene_verified, bool) or (scene_verified and kind != "three_d"):
+            raise ValueError("threejs_scene_verified is a boolean for three_d shots only")
+        shot_ready = ready if scene_verified else ready - {"threejs"}
+        shots.append({"id": sid, "kind": kind, **choose(SHOT_ROUTES[kind], shot_ready, approximate)})
     auxiliary = []
     for job in dict.fromkeys(request.get("needs", [])):
         if job not in AUX_ROUTES:
@@ -103,7 +108,21 @@ def self_test():
     assert route({"available": ["ffmpeg"], "assembly_mode": "simple"})["status"] == "route_ready"
     assert route({"available": ["agentcut", "ffmpeg"], "assembly_mode": "simple"})["assembly"]["tool"] == "ffmpeg"
     assert route({"available": ["agentcut", "ffmpeg"]})["assembly"]["tool"] == "agentcut"
-    print("16 routing checks passed")
+    verified = {"id": "lake", "kind": "three_d", "threejs_scene_verified": True}
+    unchecked = {"id": "other", "kind": "three_d"}
+    r = route({"available": ["ffmpeg", "threejs"], "shots": [verified, unchecked]})
+    assert r["shots"][0]["status"] == "ready" and r["shots"][0]["tool"] == "threejs"
+    assert r["shots"][1]["status"] == "blocked"
+    assert route({"available": ["ffmpeg"], "shots": [verified]})["shots"][0]["status"] == "blocked"
+    assert route({"available": ["blender", "threejs"], "shots": [verified]})["shots"][0]["tool"] == "blender"
+    assert one("character_motion", ["threejs"])["status"] == "blocked"
+    try:
+        route({"available": ["threejs"], "shots": [{**verified, "threejs_scene_verified": "true"}]})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("String must not be accepted as verification")
+    print("22 routing checks passed")
 
 
 def main():
