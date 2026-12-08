@@ -55,6 +55,10 @@ Runtime Dispatcher 是决策规范，不是强制工具清单。AgentCut、Camer
 
 `AgentCut/agentcut/camera25d_planar.py` 的 `PlanarRenderer(scene).render(t,width,height,approx_dof=...)` 使用原 Camera25D 位置、投影和尺寸锁定；仅支持固定轴对齐的前向平行平面，依赖可选 OpenCV。非相交层用深度排序及预乘透明合成；景深为每平面弥散圆尺度的 Gaussian 近似，非原多光线积分，调用必须显式 `approx_dof=True`。倾斜、铰链、曲面、相交几何或需精确景深时使用原渲染器；默认不改变旧行为。实测20秒1080p24短片全部480帧解码通过；Camera25D原35项+加速器4项测试通过。主 release 未改变。测试 `python -m pytest -q tests/test_camera25d.py tests/test_camera25d_planar.py`（从AgentCut/运行；OpenCV缺失时加速器测试跳过，不能称已通过）。
 
+## 可选 Papercraft 制作组件（V4）
+
+在真实镜头需要有限动画、场景约束或光照融合时按 `00_ProjectOS/skills/cinematic-papercraft/SKILL.md` §3 B2 / V4 模块说明调用 `AgentCut/agentcut/papercraft_rig.py`、`papercraft_scene.py`、`papercraft_lighting.py`。依赖 NumPy / OpenCV，可独立运行，不要求 AgentCut 原生总装；用 `python -m pytest -q tests/test_papercraft.py` 验证（AgentCut 目录）。几何/美术共同核验；自动建议不得替代人工关键分层或默认覆盖已确认透视。无需新增强制 route kind 或在不适用镜头启动这些组件。
+
 ## 跨环境与机器调用
 Chat / Work / Codex / dots 使用同一 GitHub 真源和同一张表，不依赖聊天记忆；需要仓库访问或 checkout，以及实际可执行环境。只有当前能访问、能运行的工具才标 available。无 Python 时按表人工规划，无法渲染的镜头保留 OPEN 并用最小 handoff 传给合适环境；不声称其他环境自动安装或同步 Skill。
 ```json
