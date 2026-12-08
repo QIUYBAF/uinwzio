@@ -66,7 +66,12 @@ def route(request):
         if job not in AUX_ROUTES:
             raise ValueError("Unknown auxiliary job: " + str(job))
         auxiliary.append({"job": job, **choose(AUX_ROUTES[job], ready)})
-    assembly = choose((("agentcut",), ()), ready)
+    assembly_mode = request.get("assembly_mode", "structured")
+    if assembly_mode not in {"structured", "simple"}:
+        raise ValueError("assembly_mode must be structured or simple")
+    # Simple cuts/mix/export can use a reproducible FFmpeg timeline. No forced editor.
+    assembly = choose((("ffmpeg", "agentcut"), ()) if assembly_mode == "simple" else (("agentcut",), ()), ready)
+    assembly["mode"] = assembly_mode
     export = choose((("ffmpeg",), ()), ready)
     open_items = [x for x in [*shots, *auxiliary, assembly, export] if x["status"] != "ready"]
     preferred = "asset-local runtime" if location == "local" else "existing authorized cloud runtime" if location == "cloud" else "current runtime; establish asset location before transfers"
@@ -95,7 +100,10 @@ def self_test():
     assert route({"available": ["ffmpeg"]})["status"] == "open"
     assert route({"available": ["agentcut", "ffmpeg"], "asset_location": "local"})["preferred_execution"] == "asset-local runtime"
     assert route({"available": ["agentcut", "ffmpeg"], "needs": ["template_effects"]})["status"] == "open"
-    print("13 routing checks passed")
+    assert route({"available": ["ffmpeg"], "assembly_mode": "simple"})["status"] == "route_ready"
+    assert route({"available": ["agentcut", "ffmpeg"], "assembly_mode": "simple"})["assembly"]["tool"] == "ffmpeg"
+    assert route({"available": ["agentcut", "ffmpeg"]})["assembly"]["tool"] == "agentcut"
+    print("16 routing checks passed")
 
 
 def main():

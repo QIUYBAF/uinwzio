@@ -4,13 +4,17 @@ description: Mandatory ProjectOS routing for video production, animation, dynami
 ---
 # Runtime Dispatcher · 1.0
 
+## 作品优先，工具可替换（2026-12-09）
+
+Runtime Dispatcher 是决策规范，不是强制工具清单。AgentCut、Camera25D、Remotion、FFmpeg、Adobe、CapCut 及其他工具均可依实际质量、可用性和成本替换、停用或改进；不要为了使用工具而制造额外任务。简单剪辑可使用可复现 FFmpeg 总装，不必恢复完整 AgentCut；复杂工程仍保护其现有可编辑状态，迁移需验证一致性。路由器的 `assembly_mode: simple` 优先 FFmpeg，默认 `structured` 保持原 AgentCut 路由；其他确实更优的实现可由 Agent 按本原则选择并记录证据，不把路由器未列出误判为工具禁止。用户创作目标、质量与既有授权边界不变。
+
 ## 唯一执行入口
 用户提出制片、修改镜头或视频交付任务时，读取本文件（同一任务只读一次），然后按 PROJECT_HOME 的限制和本轮验收要求执行。不得把本 Skill 当作平台授权或自动安装。纯讨论不执行生产。
 
 1. 定位 Project ID / PROJECT_HOME、已有可复用素材、验收规格和素材所在端；本地独有大素材或本地 GPU 任务优先本地，已有云端资产优先原有授权云端。不为切换执行端重复上传或下载。
 2. 只检测本轮需要的能力：AgentCut 用 `python AgentCut/run.py discover` / `backend` / 必要时 `doctor`；FFmpeg 要有实际可执行文件，Camera25D 要有源码、Python 3.11+、NumPy/Pillow、FFmpeg，首次使用或版本/环境变化运行其最小测试；Remotion 必须以真实可用后端为证，Node/npm 存在不算；Blender 必须可运行，角色动画还要有适用 rig；Adobe / CapCut 及 AI 视频必须先确认所需工具、素材权限和实际费用。未知=不可用，不自动安装重依赖或消费付费额度。
 3. 按镜头而非整片选择主渲染器。能用简单工具做好不启动复杂工具。把已核实能力与镜头类型交给 `python 00_ProjectOS/tools/runtime_dispatcher.py route_request.json`；脚本不能运行时，严格沿用下表并返回同样的 ready / preview_only / blocked 判断。脚本只规划，不执行工具，也不自行检测连接器或授予权限。
-4. AgentCut 建立/维护 project.json 和时间轴；完成镜头资产后导入、剪辑、处理音轨字幕；优先局部代理、审片、修正必要镜头；验收通过才按正式规格重新渲染对应镜头，FFmpeg 统一编码/检查。不要把代理超分称作母版。现有项目优先 scoped context → preflight → apply，保护 history / undo。
+4. 需要结构化编辑时由 AgentCut 建立/维护 project.json 和时间轴；简单总装可直接走 FFmpeg，保存可复现的镜头清单、素材路径、剪辑/音频参数和脚本；完成镜头资产后导入、剪辑、处理音轨字幕；优先局部代理、审片、修正必要镜头；验收通过才按正式规格重新渲染对应镜头，FFmpeg 统一编码/检查。不要把代理超分称作母版。现有项目优先 scoped context → preflight → apply，保护 history / undo。
 5. 最小回写：实际环境、选中的每镜头后端、关键降级/阻塞、版本与验收证据、sidecar/工程入口。只保存独有素材与可编辑真源，不重复归档可重建缓存。同步与发布服从 ProjectOS 现行权限和预算。
 
 ## 技术自主权与复用闭环（常设）
@@ -30,7 +34,7 @@ description: Mandatory ProjectOS routing for video production, animation, dynami
 | image_cleanup / speech_enhancement：确需外部高级修图、扩图、抠图、人声增强 | Adobe | 基础本地处理足够时不列该 job；连接器能力以实测为准 |
 | auto_caption | 可用 AgentCut ASR → CapCut | 检查双语、时间码、说话人 |
 | template_effects | CapCut | 仅确需模板/成熟商业效果时；保护原工程 |
-| 总装、时间轴 / 最终编码 | AgentCut / FFmpeg | 不把外部服务作为 canonical state |
+| 总装、时间轴 / 最终编码 | 结构化 AgentCut；简单 FFmpeg / FFmpeg | 按作品需求选择，保留可编辑真源 |
 
 ## Camera25D 固定入口（SW-01）
 - 当前独立模块 1.1.0：`AgentCut/agentcut/camera25d.py`。含前中后景统一投影、逐像素深度遮挡、地面、刚性铰链、平滑推拉横移、动态 FOV、希区柯克变焦、尺寸锁定、跟焦、拉焦、有限孔径景深。AgentCut 主 release 仍以 manifest 为准（当前 1.0.1）。
@@ -42,6 +46,10 @@ description: Mandatory ProjectOS routing for video production, animation, dynami
   ```
 - 示例规格需按实际镜头与画幅调整；低分辨率保持目标宽高比。保留 sidecar、纹理和参考构图；用 AgentCut add-asset / add-scene 导入烘焙镜头，原生 camera 保持 static、无二次裁切缩放；已有工程编辑采用受控预检/事务。正式单镜头重渲染用对应画幅/FPS，不使用代理代替母版。
 - 景深仅在有叙事动机时启用；代理 9/17 samples，少量质量静帧 33/65；强模糊若重影应提高采样或减小光圈。镜头原地旋转、动态视频纹理、曲面纸张不支持；必要时走 Blender。原生 Renderer、Remotion、schema、网关/缓存尚未接入，不得声称支持自动原生 2.5D 渲染。
+
+### 可选平行平面加速器
+
+`AgentCut/agentcut/camera25d_planar.py` 的 `PlanarRenderer(scene).render(t,width,height,approx_dof=...)` 使用原 Camera25D 位置、投影和尺寸锁定；仅支持固定轴对齐的前向平行平面，依赖可选 OpenCV。非相交层用深度排序及预乘透明合成；景深为每平面弥散圆尺度的 Gaussian 近似，非原多光线积分，调用必须显式 `approx_dof=True`。倾斜、铰链、曲面、相交几何或需精确景深时使用原渲染器；默认不改变旧行为。实测20秒1080p24短片全部480帧解码通过；Camera25D原35项+加速器4项测试通过。主 release 未改变。测试 `python -m pytest -q tests/test_camera25d.py tests/test_camera25d_planar.py`（从AgentCut/运行；OpenCV缺失时加速器测试跳过，不能称已通过）。
 
 ## 跨环境与机器调用
 Chat / Work / Codex / dots 使用同一 GitHub 真源和同一张表，不依赖聊天记忆；需要仓库访问或 checkout，以及实际可执行环境。只有当前能访问、能运行的工具才标 available。无 Python 时按表人工规划，无法渲染的镜头保留 OPEN 并用最小 handoff 传给合适环境；不声称其他环境自动安装或同步 Skill。

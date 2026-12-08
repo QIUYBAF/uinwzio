@@ -86,3 +86,5 @@ AgentCut/agentcut.manifest.json
 - 2026-12-09 — 用户明确要求保存 Camera25D 全部升级并统一 Runtime Dispatcher；归档已测独立模块、Skill 与计划器，保留主 release 版本，禁止将未验证的原生集成标为完成。
 
 - 2026-12-09 — 用户确认常设技术自主权：实际生产按需开发、验证、同步可复用技术组件并维护当前入口；边界见执行合同第3.1节。
+
+- 2026-12-09 — 作品优先，不强制 AgentCut 总装。新增独立可选 `agentcut/camera25d_planar.py` 与4项相关测试；原35项+新增4项通过。仅适用于平行平面及显式近似景深；不修改精确渲染路径及主release。Runtime Dispatcher 增加 simple 总装（16项路由检查通过）。真实20秒1080p24样片经 Camera25D+平面加速+FFmpeg 生成、480帧解码通过；未验证 AgentCut 原生集成。
