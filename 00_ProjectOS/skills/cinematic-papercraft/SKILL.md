@@ -3,9 +3,18 @@ name: cinematic-papercraft
 description: Film-quality hybrid 2D/2.5D animation craft for illustration-led dynamic comics, fantasy, travel, quiet narrative scenes and MVs. Use when layered perspective, camera motion, environmental integration, textured 3D props, focus or limited character performance matter; preserve project-specific art direction. Pair with runtime-dispatcher.
 ---
 # Cinematic Papercraft — 电影化纸片动画
-**VERSION:** 1.1.0  
+**VERSION:** 1.2.0  
 **UPDATED:** 2026-12-09  
 **EVIDENCE:** CT-05 / MEMORY-WEIGHT V3（《记忆的重量》空间修正版）；用户实看后明确认可立体感。不是全动画或任意角度三维场景的完成证明。
+
+## V4 审片后的优先规则（覆盖下文较旧建议）
+
+用户认可人物动态性、头发飘动；指出背景过渡仍有液化、闭眼弧线抽象、衣服/身体不自然扭动，环境光提升不明显。V4 未最终验收。
+
+- **素材先行的分层摄影棚（P0）：** 对明显运镜/高质量镜头，先人工确认相机、地面、墙体、消失点、尺度、主光及遮挡，再用 Imagine 按同一参考构图生成独立天空、远景、墙窗、书架、地板、前景等所需资产。地板等按实际平面朝向投影；复杂道具用多个平面或简单三维。人工或 Agent 直接拆层、补画隐藏区域，机器负责投影和校验；不硬性凑层数。采用各物体独立投影而非跨物体连续深度拉伸（透视本身不必数学线性）。单图重投影降为小幅且视觉通过的备选；明显液化、弯曲、重复边缘必须拆层/补画或缩小运动。先无景深检查起中末和路径极值。
+- **角色真实拆件（P0）：** 按镜头准备独立前后发/双马尾、头脸、稳定躯干、披肩/裙摆及所需四肢，保持角色设计、比例、关节、遮挡补画和透明边一致。局部网格权重限定在实际运动部件，头发不得拖动身体衣服；保持刚性区域及锚点。整图蒙皮仅限小幅且无可见异常的动作。眼睛优先独立绘制同姿态睁眼、半闭、闭眼贴图，核对睫毛、眼睑、画风和锚点；不用通用弧线冒充闭眼。先单独验收局部动态再合成，保留已获认可的发丝生命力。
+- **光照按可见收益（P2）：** 保留接触阴影、方向性投影及环境色匹配；原画已有烘焙光时避免重复打光。AO/环境光升级仅在同镜头、同构图和曝光的开关对照中有自然且可辨的收益时启用/继续研发；不因测试通过便宣称观感提升。先解决素材和透视，不强行启用模块。
+- 自动检测是建议，不是验收。关键分层和几何由 Agent 主动视觉核验并结合机器验证，必要时由人审片；不将手工标定负担默认转嫁用户。先做短镜头验证，不自动重制整片。
 
 ## 1. 触发与目标
 
@@ -82,7 +91,7 @@ description: Film-quality hybrid 2D/2.5D animation craft for illustration-led dy
 - `AgentCut/agentcut/papercraft_rig.py`：`Rig(Bone..., holds=...).render(texture, pose)`，父子骨骼、局部权重、固定锚点、小幅网格蒙皮与 Expression 独立表情贴图；需要人工标定骨骼与掩膜。非自动语义拆件，非完整 Live2D 或行走循环。大幅动作需要独立图层/补画及适当绑定。
 - `AgentCut/agentcut/papercraft_scene.py`：`suggest_vanishing_point`（Hough/RANSAC 候选）、`Plane`、`DepthScene(...,lock_vp=True)`（声明多平面与锚点并生成深度、标签及重投影）、`rectangular_room`（一点透视灰模草案）。无自动语义分割或隐藏面恢复；接受候选必须经过视觉校验。
 - `AgentCut/agentcut/papercraft_lighting.py`：`Light.project`、`EnvironmentLight`、`ambient_occlusion`、`receiver_mask`。共享光向、基于深度的局部 AO、受光估计、当前变形轮廓的方向性投影、地面接收蒙版。不是全场景物理光照或完整逐物体遮挡求解。
-- 验证：`cd AgentCut && python -m pytest -q tests/test_papercraft.py`，23/23 项通过（缺 OpenCV 时测试 skip，不计通过）。V4 保留 V3 书页镜头和原音轨；三个人物镜头应用蒙皮、闭眼、局部环境光及辅助深度搭建。检测支持比例0.167（低于0.22阈值）未采用，保留人工约束；本轮新增锁定默认值回归。20秒、1080p24/720p24 各480帧，均完整解码；实际抽查编码帧2.5、7.1、11.75、17.1秒及多组姿态，未全片主观试听。源工程包含标定、图像对照及测试证据；尚未经用户审片确认，不替代 V3 标杆。
+- 验证：`cd AgentCut && python -m pytest -q tests/test_papercraft.py`，23/23 项通过（缺 OpenCV 时测试 skip，不计通过）。V4 保留 V3 书页镜头和原音轨；三个人物镜头应用蒙皮、闭眼、局部环境光及辅助深度搭建。检测支持比例0.167（低于0.22阈值）未采用，保留人工约束；本轮新增锁定默认值回归。20秒、1080p24/720p24 各480帧，均完整解码；实际抽查编码帧2.5、7.1、11.75、17.1秒及多组姿态，未全片主观试听。源工程包含标定、图像对照及测试证据；用户实看认可动态性，但指出场景液化、闭眼和衣服身体变形及光照收益不足；未最终验收，不替代 V3 标杆。详见顶部 V4 反馈优先规则。
 - 源包按 CT-05 / MEMORY-WEIGHT V04 查找。关键新技术已经在本次短片运行；通用模块保持 opt-in，下一次先验证适用性，不为使用模块强行改变镜头。现有原画仍单视点且透视近似，未来重点是先建立可靠几何与分层。
 
 ## 6. 后续改进优先级（按作品触发，不另起无关开发）
