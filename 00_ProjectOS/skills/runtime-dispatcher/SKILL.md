@@ -17,7 +17,7 @@ description: Mandatory ProjectOS routing for video production, animation, dynami
 
 实际制片任务包含必要的技术选型、调用已有 Skill/组件、开发缺失的辅助工具、相关测试及符合 ProjectOS 的 GitHub 同步，不需要逐项指定或批准。先复用，再补缺。交付前将可复用源码、必要测试、触发条件、用法、依赖及限制写入 canonical 位置并更新调用入口；单镜头重建逻辑归内容项目。验证后才替换稳定默认入口，未验收实现保持非默认，旧版本由 Git 历史保留；失败保全并标 UNSYNCED。详见 `00_ProjectOS/AGENT_EXECUTION_CONTRACT.md` §3.1。
 
-素材从 Drive 原有 canonical 路径按需取用，GitHub 提供工具和规则，Library 提供当前轻量参考、交接及审片反馈；本地/云端为执行现场。按 `00_ProjectOS/STORAGE_AND_RETENTION.md` §2 关联三端，不做镜像，不为读取上下文搬运母版。
+素材从 Drive 原有 canonical 路径按需取用，GitHub 提供工具和规则，Library 提供当前轻量参考、必要的高频工作素材、交接及审片反馈；本地/云端为执行现场。依据执行合同 §3.1，Agent 可自主选择并调整三端技术性组织、按需同步和保留工作副本，无需普通技术操作的逐项授权；按实际环境核实可读性，不假设 Chat/Work/Codex 自动共享 Library 文件。按 `00_ProjectOS/STORAGE_AND_RETENTION.md` §2 关联三端，不做镜像，不为读取上下文搬运母版。
 
 ## 路由表
 | kind / job | 首选 → 可用替代 | 限制 |
