@@ -23,6 +23,10 @@ Runtime Dispatcher 是决策规范，不是强制工具清单。AgentCut、Camer
 
 素材从 Drive 原有 canonical 路径按需取用，GitHub 提供工具和规则，Library 提供当前轻量参考、必要的高频工作素材、交接及审片反馈；本地/云端为执行现场。依据执行合同 §3.1，Agent 可自主选择并调整三端技术性组织、按需同步和保留工作副本，无需普通技术操作的逐项授权；按实际环境核实可读性，不假设 Chat/Work/Codex 自动共享 Library 文件。按 `00_ProjectOS/STORAGE_AND_RETENTION.md` §2 关联三端，不做镜像，不为读取上下文搬运母版。
 
+## 专项制作 Skill（按需）
+
+实际制作插画主导的动态漫、奇幻/旅行动画、抒情 MV，或涉及多深度环境、电影化运镜、角色融合、三维道具时，读取 `00_ProjectOS/skills/cinematic-papercraft/SKILL.md` 一次，再按本表选择后端。该 Skill 负责镜头制作与视觉验收；本 Dispatcher 仍负责工具/环境调度。纯基础剪辑无需加载；不强制更改系列风格。
+
 ## 路由表
 | kind / job | 首选 → 可用替代 | 限制 |
 |---|---|---|

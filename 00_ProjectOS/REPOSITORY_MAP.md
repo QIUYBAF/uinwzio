@@ -14,6 +14,7 @@
 - `projects/`：各项目唯一 PROJECT_HOME
 - `workflows/`：标准工作流
 - `skills/runtime-dispatcher/SKILL.md`：制片技术路由真源；`tools/runtime_dispatcher.py`：轻量执行计划器
+- `skills/cinematic-papercraft/SKILL.md`：插画主导的电影化混合动画制作方法、镜头验收和 V3 案例；由 Runtime Dispatcher 按需调用
 - `STORAGE_AND_RETENTION.md`：跨平台储存规则
 - `REPOSITORY_MAP.md`：本文件
 
