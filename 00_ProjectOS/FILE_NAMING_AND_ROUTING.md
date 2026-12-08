@@ -123,9 +123,9 @@
 - 视频母版、PSD/Procreate、Blender 大工程、模型大文件、录屏、音频母带；
 - 大量构建目录、依赖、缓存。
 
-### Google Drive — 大型媒体与最终交付真源
+### Google Drive — 素材库与正式作品真源
 应放：
-- 不可重建原始媒体；
+- 不可重建原始媒体与经过筛选的长期可复用素材（包括小型角色原图、背景、音效等）；
 - Procreate/PSD/Blender 等大型可编辑创作工程；
 - 视频/音频/模型母版；
 - 封面、字幕交付件；
@@ -138,6 +138,10 @@
 - README / changelog / 技术文档重复副本；
 - Git 历史已经覆盖的 AgentCut 等软件旧版本源码目录；
 - 可从 GitHub checkout + build 重新生成的构建缓存。
+
+### ChatGPT Library — AI 工作台
+
+保留当前任务直接需要的精选参考、轻量素材、剧本分镜、审片关键帧/卡片、反馈、短交接与待归档输入；不复制 Drive 完整素材库或 GitHub 完整源码。正式素材归 Drive、技术归 GitHub，唯一未同步资产不得删除；引用、命名、版本与校验关联遵循 STORAGE_AND_RETENTION.md §2.1。
 
 ### Codex / 本地
 只作为执行现场。任何关键产物必须在会话结束前按本标准命名并同步到 canonical 平台；本地不能成为唯一真源。

@@ -13,6 +13,12 @@ description: Mandatory ProjectOS routing for video production, animation, dynami
 4. AgentCut 建立/维护 project.json 和时间轴；完成镜头资产后导入、剪辑、处理音轨字幕；优先局部代理、审片、修正必要镜头；验收通过才按正式规格重新渲染对应镜头，FFmpeg 统一编码/检查。不要把代理超分称作母版。现有项目优先 scoped context → preflight → apply，保护 history / undo。
 5. 最小回写：实际环境、选中的每镜头后端、关键降级/阻塞、版本与验收证据、sidecar/工程入口。只保存独有素材与可编辑真源，不重复归档可重建缓存。同步与发布服从 ProjectOS 现行权限和预算。
 
+## 技术自主权与复用闭环（常设）
+
+实际制片任务包含必要的技术选型、调用已有 Skill/组件、开发缺失的辅助工具、相关测试及符合 ProjectOS 的 GitHub 同步，不需要逐项指定或批准。先复用，再补缺。交付前将可复用源码、必要测试、触发条件、用法、依赖及限制写入 canonical 位置并更新调用入口；单镜头重建逻辑归内容项目。验证后才替换稳定默认入口，未验收实现保持非默认，旧版本由 Git 历史保留；失败保全并标 UNSYNCED。详见 `00_ProjectOS/AGENT_EXECUTION_CONTRACT.md` §3.1。
+
+素材从 Drive 原有 canonical 路径按需取用，GitHub 提供工具和规则，Library 提供当前轻量参考、交接及审片反馈；本地/云端为执行现场。按 `00_ProjectOS/STORAGE_AND_RETENTION.md` §2 关联三端，不做镜像，不为读取上下文搬运母版。
+
 ## 路由表
 | kind / job | 首选 → 可用替代 | 限制 |
 |---|---|---|
@@ -52,4 +58,4 @@ Chat / Work / Codex / dots 使用同一 GitHub 真源和同一张表，不依赖
 上述 available 是示例而非环境探测结果。用 `python 00_ProjectOS/tools/runtime_dispatcher.py --self-test` 验证路由规则。遇到复杂混合镜头，拆成可合成的多个子镜头或资产，各自按此表选路；只在需要时跨端交接，不要求每个项目调用所有工具。
 
 ## 资源与验收闸门
-已有成果优先。确认实际可播放版本、完整解码、关键时间码/抽帧与声音证据。required 特效缺失不得默默降级或标完成；preview_only 必须显式获准用于预览。平台拒绝、新费用、新发布、权限扩大遵循 AGENT_EXECUTION_CONTRACT，不能由路由器绕过。完成验收即停止。
+已有成果优先。确认实际可播放版本、完整解码、关键时间码/抽帧与声音证据。required 特效缺失不得默默降级或标完成；preview_only 必须显式获准用于预览。平台拒绝、新费用、新发布、权限扩大遵循 AGENT_EXECUTION_CONTRACT，不能由路由器绕过。完成验收并确认本次新增可复用代码/规范的同步结果后即停止。

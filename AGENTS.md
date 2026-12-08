@@ -1,6 +1,6 @@
 # AGENTS.md — ProjectOS execution rules
 
-**UPDATED:** 2026-12-07
+**UPDATED:** 2026-12-09
 
 This repository is used by both ChatGPT and Codex. Treat ChatGPT cloud context and Codex/local session history as separate memory domains. Never assume another session already knows the current project state.
 
@@ -67,9 +67,9 @@ Use the same project ID in ChatGPT group names, Codex/local folders, Google Driv
 
 ## Source-of-truth rules
 
-- GitHub: code, ProjectOS, PROJECT_HOME, technical version history.
-- Google Drive: large media, source assets, executables, final delivery packages.
-- ChatGPT Library: short summaries, prompts, references, AI quick-entry memory.
+- GitHub: tool/skill library and control plane — code, reusable scripts, dispatcher, ProjectOS, PROJECT_HOME, technical history.
+- Google Drive: canonical material and delivery library — reusable source media, editable creative projects, masters, final packages and permitted large binaries.
+- ChatGPT Library: AI workbench — compact active references, scripts/storyboards, review frames/notes, handoffs and incoming assets pending routing; not a mirrored Drive. Protect unique unsynced assets. See `00_ProjectOS/STORAGE_AND_RETENTION.md` §2.
 - Local filesystem/Codex: execution workspace and cache unless committed/uploaded.
 - Bilibili: publishing endpoint and performance feedback, not asset storage.
 
@@ -103,6 +103,7 @@ Meaningful changes require evidence/reason and must be recorded under `CHANGES`.
 ## Autonomy and approval boundary
 
 - A clear request to build, modify, repair, maintain, or deliver authorizes ordinary in-scope steps through implementation, relevant validation, and the explicitly authorized handoff; do not ask separately for each routine step or stop after the first draft without reason.
+- Standing technical autonomy: actual production/development/maintenance tasks authorize choosing skills, creating necessary helpers, testing, and synchronizing publicly suitable code to canonical GitHub paths without separate approval. Register invocation conditions and maintain the validated CURRENT entry. Follow `00_ProjectOS/AGENT_EXECUTION_CONTRACT.md` §3.1; a WAITING tool project may receive task-driven compatible improvements without launching unrelated work.
 - Pure explanation, review, or diagnosis remains read-only unless a change is also requested.
 - Use project-specific restrictions in PROJECT_HOME. Existing authorized accounts, destinations, and workflows may be reused only within their recorded scope; do not infer new external permissions from broad preference statements.
 - Required platform approvals, new charges, new recipients/publication scope, protected-asset deletion, and material scope expansion remain approval boundaries. On an explicit denial, do not route around it.

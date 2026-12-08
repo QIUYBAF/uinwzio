@@ -21,6 +21,10 @@ Use `backend` or the backend returned by `quickstart`. Remotion is optional and 
 
 For actual video production/rendering tasks follow the repository-root `00_ProjectOS/skills/runtime-dispatcher/SKILL.md` and its executable routing planner. Camera25D 1.1.0 is a separate opt-in sidecar renderer in `agentcut/camera25d.py`, not a change to the main 1.0.1 release or a native renderer integration. Use its existing checkout source; do not reapply old patches. Import rendered shots with a static native camera. Validate per runtime; do not silently replace a required 2.5D effect with 2D zoom.
 
+## Technical autonomy and persistence
+
+For actual production/development, follow `00_ProjectOS/AGENT_EXECUTION_CONTRACT.md` §3.1: reuse existing tools, implement necessary helpers, test and sync publicly suitable code before delivery without routine approval. Document when/how to invoke modules and update the relevant Skill/dispatcher. Promote validated releases through manifest/version rules only after appropriate checks; keep experiments non-default. Protect privacy and working changes. On synchronization failure preserve source and mark UNSYNCED.
+
 ## Context rule
 
 `project.json` is truth. Prefer quickstart/bootstrap → scoped context → preflight → apply → local render → QA. Do not reread repository history, old release notes, chat transcripts, or unrelated projects.

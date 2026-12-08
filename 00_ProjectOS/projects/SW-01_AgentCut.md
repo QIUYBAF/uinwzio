@@ -58,6 +58,10 @@ AgentCut/agentcut.manifest.json
 - 独立模块测试 35/35（本轮重新执行）；未完成 AgentCut 原生集成、完整套件回归、4K 性能验证。以 sidecar + 局部渲染 + static camera 素材导入为当前路径。禁止在已含源码的 checkout 重复应用补丁。
 - 统一制片 Skill：`00_ProjectOS/skills/runtime-dispatcher/SKILL.md`；机器入口 `00_ProjectOS/tools/runtime_dispatcher.py`（13 项路由自测通过）。按镜头选择后端，不依赖会话记忆。主 release 仍为 1.0.1，模块版本独立；未修改原生 renderer、schema 或网关。
 
+### 技术维护常设授权（2026-12-09）
+
+遵循 `00_ProjectOS/AGENT_EXECUTION_CONTRACT.md` §3.1。实际制片/开发发现必要技术缺口时，自主实现向后兼容组件、测试并同步 GitHub、更新调用入口，无需单独授权，不因 WAITING 拒绝任务驱动的必要改进。已验收新版本及时更新唯一默认入口与版本真源；未验收扩展不冒充主 release。保留兼容性和回退能力，不启动无关大规模开发。
+
 ## 5. 当前唯一交付物
 当前主 release 已稳定，保持 WAITING；本次用户授权的独立 Camera25D 和 Runtime Dispatcher 已归档。下一次实际制片需要空间运镜时，在新建测试工程验收 sidecar 导入；Remotion E2E 保留为待具备真实运行时的后续验证，不主动启动。
 
@@ -80,3 +84,5 @@ AgentCut/agentcut.manifest.json
 - 2026-09-09 — ProjectOS v1.3：AgentCut 软件源码/文档/测试只归 GitHub；Drive 仅承载必要大型资产或交付物，新文件强制 Project/Track/Module/Role 命名。
 
 - 2026-12-09 — 用户明确要求保存 Camera25D 全部升级并统一 Runtime Dispatcher；归档已测独立模块、Skill 与计划器，保留主 release 版本，禁止将未验证的原生集成标为完成。
+
+- 2026-12-09 — 用户确认常设技术自主权：实际生产按需开发、验证、同步可复用技术组件并维护当前入口；边界见执行合同第3.1节。
