@@ -90,3 +90,5 @@ AgentCut/agentcut.manifest.json
 - 2026-12-09 — 作品优先，不强制 AgentCut 总装。新增独立可选 `agentcut/camera25d_planar.py` 与4项相关测试；原35项+新增4项通过。仅适用于平行平面及显式近似景深；不修改精确渲染路径及主release。Runtime Dispatcher 增加 simple 总装（16项路由检查通过）。真实20秒1080p24样片经 Camera25D+平面加速+FFmpeg 生成、480帧解码通过；未验证 AgentCut 原生集成。
 
 - 2026-12-09 — Papercraft 三个可选组件（rig / scene / lighting）及23项通过测试入库，在 V4 真实短片运行。默认锁定已确认消失点；透视建议、人工作图/分层和程序几何验证结合。单图小幅蒙皮、约束深度场与近似 AO，不声称全自动拆件、完整三维或光追。AgentCut 主 release 与原生渲染入口不变。
+
+- 2026-12-09 — 新增可选 `papercraft_stage.py` / `papercraft_parts.py`（17 项新增测试通过），在《记忆的重量》V5 重渲染378帧，独立平面投影、深度测试、局部拆件和表情状态有效运行。固定轴/非相交透明与人工素材约束，未完成全角色绑定或任意三维场景；不修改 AgentCut 主 release/默认 renderer。详见 Cinematic Papercraft 1.3。

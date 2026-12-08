@@ -3,7 +3,7 @@ name: cinematic-papercraft
 description: Film-quality hybrid 2D/2.5D animation craft for illustration-led dynamic comics, fantasy, travel, quiet narrative scenes and MVs. Use when layered perspective, camera motion, environmental integration, textured 3D props, focus or limited character performance matter; preserve project-specific art direction. Pair with runtime-dispatcher.
 ---
 # Cinematic Papercraft — 电影化纸片动画
-**VERSION:** 1.2.0  
+**VERSION:** 1.3.0  
 **UPDATED:** 2026-12-09  
 **EVIDENCE:** CT-05 / MEMORY-WEIGHT V3（《记忆的重量》空间修正版）；用户实看后明确认可立体感。不是全动画或任意角度三维场景的完成证明。
 
@@ -15,6 +15,16 @@ description: Film-quality hybrid 2D/2.5D animation craft for illustration-led dy
 - **角色真实拆件（P0）：** 按镜头准备独立前后发/双马尾、头脸、稳定躯干、披肩/裙摆及所需四肢，保持角色设计、比例、关节、遮挡补画和透明边一致。局部网格权重限定在实际运动部件，头发不得拖动身体衣服；保持刚性区域及锚点。整图蒙皮仅限小幅且无可见异常的动作。眼睛优先独立绘制同姿态睁眼、半闭、闭眼贴图，核对睫毛、眼睑、画风和锚点；不用通用弧线冒充闭眼。先单独验收局部动态再合成，保留已获认可的发丝生命力。
 - **光照按可见收益（P2）：** 保留接触阴影、方向性投影及环境色匹配；原画已有烘焙光时避免重复打光。AO/环境光升级仅在同镜头、同构图和曝光的开关对照中有自然且可辨的收益时启用/继续研发；不因测试通过便宣称观感提升。先解决素材和透视，不强行启用模块。
 - 自动检测是建议，不是验收。关键分层和几何由 Agent 主动视觉核验并结合机器验证，必要时由人审片；不将手工标定负担默认转嫁用户。先做短镜头验证，不自动重制整片。
+
+## V5 已验证的可选组件：独立布景与局部拆件（2026-12-09）
+
+V5 按 V4 审片反馈优先解决全图液化与角色连带变形；保留 V3 翻书镜头及音乐。新增两个独立模块，不替换 AgentCut 主 renderer：
+- `AgentCut/agentcut/papercraft_stage.py`：`Camera`、`Surface`、`Stage.render`、`plane_from_reference`、`depth_dof`。固定轴相机，独立 UV 纹理和可验证共面四边形，逐像素不透明深度测试，非相交透明件有限混合。地板、地毯、墙、书架、窗、外景及前景独立投影，不再连续扭曲整张背景。交叉半透明、任意相机旋转和近裁面穿越不支持，复杂镜头转 Blender/适用后端；小幅景深仍为屏幕空间近似。
+- `AgentCut/agentcut/papercraft_parts.py`：`Part`、`PartRig`、`Pose`、`split_alpha`、`state_index`。独立预乘 RGBA、枢轴和父子变换；限定柔性部件变形、根部及内侧接缝保护；使用独立表情纹理。V5 只手工拆出自由发丝，躯干/衣服固定；不宣称完整 Live2D 拆件或步行绑定。
+- 运行 `cd AgentCut && python -m pytest -q tests/test_papercraft_stage_parts.py`：17/17 新增测试通过，含投影回算、视差、深度遮挡、窗洞、阴影混合、拆件中性重合、发丝运动时躯干固定、接缝保护及状态切换。依赖 NumPy / OpenCV；缺 OpenCV 时 skip 不计通过。
+- CT-05 / MEMORY-WEIGHT V5：20秒1080p24，重新渲染378帧，全部有限深度画面覆盖100%，另复用102帧书页镜头；1080p/720p各480帧、完整解码通过。覆盖率不证明美术与透视全面合格。实际编码抽帧2.50、7.10、11.65、17.10秒及路径起中末检查，未主观完整观看/试听，待用户审片。
+- V5 素材主要为既有 Imagine 原画经人工裁分、透视校正后的独立纹理，新增程序绘制石地面/远景与人工重绘眼睑状态；两次图像生成未返回可用纹理，未采用。不要误称所有素材已重新独立生成。布景美术较旧版简化，部分书架重复纹理、平面道具和窗外简化，仍需评估。优先在实际镜头按需补画独立资产，而非用程序恢复不存在的细节；美术与几何分开验收。
+- 复用时保持 V4 反馈优先规则：独立分层与局部素材是质量默认路线，但新工具 opt-in；简单镜头可继续用较轻方案。只有实测效果优于旧方案才提升默认地位。源工程与原始素材归私有 Drive，不在公开代码仓保存私有图片或链接。
 
 ## 1. 触发与目标
 

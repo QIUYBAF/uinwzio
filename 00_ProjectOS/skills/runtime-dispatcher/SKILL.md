@@ -59,6 +59,10 @@ Runtime Dispatcher 是决策规范，不是强制工具清单。AgentCut、Camer
 
 在真实镜头需要有限动画、场景约束或光照融合时按 `00_ProjectOS/skills/cinematic-papercraft/SKILL.md` §3 B2 / V4 模块说明调用 `AgentCut/agentcut/papercraft_rig.py`、`papercraft_scene.py`、`papercraft_lighting.py`。依赖 NumPy / OpenCV，可独立运行，不要求 AgentCut 原生总装；用 `python -m pytest -q tests/test_papercraft.py` 验证（AgentCut 目录）。几何/美术共同核验；自动建议不得替代人工关键分层或默认覆盖已确认透视。无需新增强制 route kind 或在不适用镜头启动这些组件。
 
+## 可选独立布景与局部拆件（V5）
+
+当连续深度重投影出现液化或整图蒙皮导致衣服/身体连带变形，按 Cinematic Papercraft 1.3 调用 `AgentCut/agentcut/papercraft_stage.py` 与 `papercraft_parts.py`，优先人工标定独立几何、UV、透明部件、锚点及独立眼睑状态，实际画面验证后采用。测试 `python -m pytest -q tests/test_papercraft_stage_parts.py`（AgentCut 目录；NumPy/OpenCV）。独立可选模块不改变原生总装，无需扩大强制 route kind；复杂交叉透明/相机旋转交合适后端。不能因为几何测试通过或画面覆盖充分就认定美术合格。
+
 ## 跨环境与机器调用
 Chat / Work / Codex / dots 使用同一 GitHub 真源和同一张表，不依赖聊天记忆；需要仓库访问或 checkout，以及实际可执行环境。只有当前能访问、能运行的工具才标 available。无 Python 时按表人工规划，无法渲染的镜头保留 OPEN 并用最小 handoff 传给合适环境；不声称其他环境自动安装或同步 Skill。
 ```json
