@@ -1,7 +1,7 @@
 # SW-01 AgentCut — PROJECT_HOME
 
 **STATUS:** WAITING  
-**UPDATED:** 2026-09-09
+**UPDATED:** 2026-12-09
 
 ## 1. 一句话目标
 构建 Agent-native 剪辑运行时，让 Codex / ChatGPT Work 以最少上下文定位、启动、编辑和渲染项目，同时保留结构化状态、本地编辑、撤销 / diff / 历史与确定性回退。
@@ -53,8 +53,13 @@ AgentCut/agentcut.manifest.json
 - 自动选择 FFmpeg / Pillow，未把仅有 Node / npm 误判为 Remotion。
 - 未完成真实 npm + Chromium / Remotion E2E，因此不作相关声明。
 
+### 独立兼容模块与执行规范（2026-12-09）
+- Camera25D 1.1.0 源码 `AgentCut/agentcut/camera25d.py`、示例 `AgentCut/examples/camera25d/`、测试 `AgentCut/tests/test_camera25d.py` 已归入唯一代码真源；前后景透视、刚性书页、地面、动态 FOV、dolly zoom、尺寸锁定、跟焦、拉焦及景深。
+- 独立模块测试 35/35（本轮重新执行）；未完成 AgentCut 原生集成、完整套件回归、4K 性能验证。以 sidecar + 局部渲染 + static camera 素材导入为当前路径。禁止在已含源码的 checkout 重复应用补丁。
+- 统一制片 Skill：`00_ProjectOS/skills/runtime-dispatcher/SKILL.md`；机器入口 `00_ProjectOS/tools/runtime_dispatcher.py`（13 项路由自测通过）。按镜头选择后端，不依赖会话记忆。主 release 仍为 1.0.1，模块版本独立；未修改原生 renderer、schema 或网关。
+
 ## 5. 当前唯一交付物
-当前 release 已稳定，转入 WAITING；不开发新功能。待出现合适 npm + Chromium 环境时，只补一次可选 Remotion E2E 证据。
+当前主 release 已稳定，保持 WAITING；本次用户授权的独立 Camera25D 和 Runtime Dispatcher 已归档。下一次实际制片需要空间运镜时，在新建测试工程验收 sidecar 导入；Remotion E2E 保留为待具备真实运行时的后续验证，不主动启动。
 
 ## 6. 文件真源
 - **GitHub:** `AgentCut/` + `00_ProjectOS/projects/SW-01_AgentCut.md`；源码、文档、测试、配置、manifest、版本历史只认这里。
@@ -65,7 +70,7 @@ AgentCut/agentcut.manifest.json
 
 ## 7. HANDOFF
 **DONE:** 1.0.1 Remaster 已通过 164 / 164 回归及直接 checkout smoke；ProjectOS v1.3 已明确 AgentCut 软件源码只归 GitHub，Drive 不再作为源码仓库。  
-**NEXT:** 仅在具备真实 npm + Chromium 的适当环境中验证一次 Remotion E2E；在此之前保持 WAITING。  
+**NEXT:** 下次需要 2.5D 的实际制片时，运行 Camera25D 测试并在独立测试工程做一次代理导入冒烟验收；保持 WAITING，不主动重渲染正式作品。  
 **BLOCKERS:** 当前环境不具备真实 Remotion E2E 条件；Legacy 3.3.1 Drive rollback 是否可进一步瘦身需先核验 Git 历史覆盖。  
 **CHANGES:** **WHAT** 明确 GitHub/Drive 路由与 canonical filename；**WHY** 跨 Agent 记忆不互通导致 Drive 混入源码与难以检索；**IMPACT** 后续 AgentCut 源码不再上传 Drive，旧 Drive 内容仅按证据逐步收敛。
 
@@ -73,3 +78,5 @@ AgentCut/agentcut.manifest.json
 - 2026-09-04 — 1.0.1 Remaster / Quick Connect 成为唯一当前版本。
 - 2026-09-07 — 完成身份四项补齐并转 WAITING；可选 Remotion E2E 保留为唯一未来 NEXT。
 - 2026-09-09 — ProjectOS v1.3：AgentCut 软件源码/文档/测试只归 GitHub；Drive 仅承载必要大型资产或交付物，新文件强制 Project/Track/Module/Role 命名。
+
+- 2026-12-09 — 用户明确要求保存 Camera25D 全部升级并统一 Runtime Dispatcher；归档已测独立模块、Skill 与计划器，保留主 release 版本，禁止将未验证的原生集成标为完成。

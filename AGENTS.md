@@ -18,6 +18,10 @@ The default goal is **minimum sufficient context**, not maximum repository aware
 
 For the detailed low-cost routing and search escalation rules, see `00_ProjectOS/CODEX_ROUTER.md`.
 
+## Video production runtime dispatch (mandatory)
+
+For any actual animation, dynamic comic, MV, science visualization, video editing, camera shot or rendering task, after locating PROJECT_HOME read `00_ProjectOS/skills/runtime-dispatcher/SKILL.md` once. It is the canonical Runtime Dispatcher across Chat / Work / Codex / dots. Use `00_ProjectOS/tools/runtime_dispatcher.py` when Python is available, with verified per-session capabilities; otherwise follow its table. Never infer that a stored skill grants runtime access. Pure discussion remains read-only. This is a task-specific workflow, not another global startup scan.
+
 ## Stop-search rule
 
 Stop gathering context and begin execution once all are known:

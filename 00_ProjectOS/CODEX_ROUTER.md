@@ -96,6 +96,10 @@ SW-01 PROJECT_HOME
 
 只有任务涉及 agent bootstrap/protocol、特定历史回归、GLT 剪辑经验或 release QA 时才打开对应文档。
 
+## 6A. 制片任务的 Runtime Dispatcher
+
+制片、镜头生产、动画/动态漫/MV/科普、剪辑及渲染：定位 PROJECT_HOME 后，读 `00_ProjectOS/skills/runtime-dispatcher/SKILL.md`（一次），按当前环境核实能力，运行 `00_ProjectOS/tools/runtime_dispatcher.py` 或沿用同一决策表。它负责每镜头技术路由，不替代本文件的项目定位；无需逐轮读取所有工具文档。
+
 ## 7. Context 预算目标
 
 常规已知项目任务在读源码前，控制面文档目标为 **1 份 PROJECT_HOME**；路由不明确时最多增加本文件或 `ACTIVE_INDEX`。

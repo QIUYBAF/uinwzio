@@ -13,6 +13,7 @@
 - `ACTIVE_INDEX.md`：当前项目入口
 - `projects/`：各项目唯一 PROJECT_HOME
 - `workflows/`：标准工作流
+- `skills/runtime-dispatcher/SKILL.md`：制片技术路由真源；`tools/runtime_dispatcher.py`：轻量执行计划器
 - `STORAGE_AND_RETENTION.md`：跨平台储存规则
 - `REPOSITORY_MAP.md`：本文件
 
