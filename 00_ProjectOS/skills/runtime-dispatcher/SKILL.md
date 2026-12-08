@@ -29,12 +29,15 @@ Runtime Dispatcher 是决策规范，不是强制工具清单。AgentCut、Camer
 | basic：静态插画/基础裁切/简单推拉/实拍剪辑 | FFmpeg | AgentCut 调度剪辑、编解码；不用重型引擎 |
 | spatial：分层透视、地面脚印、刚性书页、FOV、dolly zoom、跟焦、DOF | Camera25D → 已具备适用场景能力的 Blender | FFmpeg 只能做获准的二维预览，不等价；缺失真实空间能力则 blocked |
 | motion_graphics：公式、图表、动态排版、矢量及复杂转场 | Remotion | 获准时用 AgentCut 简化预览；复杂效果不可冒充已完成 |
-| three_d：物理实验、真实三维物体/光影/任意旋转 | Blender | 无可用后端则 blocked |
+| three_d：物理实验、真实三维物体/光影/任意旋转 | Blender → 已逐镜验证的 Three.js 场景 | 无可用后端则 blocked；不替代角色 rig |
 | character_motion：复杂肢体/打斗/自然表演 | 已有适用 Blender rig → 经授权 AI 视频 | 不擅自发起付费生成 |
 | image_cleanup / speech_enhancement：确需外部高级修图、扩图、抠图、人声增强 | Adobe | 基础本地处理足够时不列该 job；连接器能力以实测为准 |
 | auto_caption | 可用 AgentCut ASR → CapCut | 检查双语、时间码、说话人 |
 | template_effects | CapCut | 仅确需模板/成熟商业效果时；保护原工程 |
 | 总装、时间轴 / 最终编码 | 结构化 AgentCut；简单 FFmpeg / FFmpeg | 按作品需求选择，保留可编辑真源 |
+
+### Three.js 场景的实证路由
+仅当目标环境可以运行浏览器/WebGL 与场景依赖，并且该版本目标镜头已实际渲染代表帧、检查材质与关键效果，才将 `threejs` 加入 `available`，并在该镜头设置 `"threejs_scene_verified": true`。同一次请求的其它镜头不会继承这个确认。只装了 Node/npm、看到旧成片、跑通空场景或尚未验证目标环境都不够；镜头、依赖或运行环境实质变更时重测。记录样帧、执行环境和场景版本；不需要在公开代码里存私有证据。路由器只读取已核实的事实，不自行渲染。如果需要正式分辨率、显存或长段稳定性验收，另按项目验收规格验证。
 
 ## Camera25D 固定入口（SW-01）
 - 当前独立模块 1.1.0：`AgentCut/agentcut/camera25d.py`。含前中后景统一投影、逐像素深度遮挡、地面、刚性铰链、平滑推拉横移、动态 FOV、希区柯克变焦、尺寸锁定、跟焦、拉焦、有限孔径景深。AgentCut 主 release 仍以 manifest 为准（当前 1.0.1）。
