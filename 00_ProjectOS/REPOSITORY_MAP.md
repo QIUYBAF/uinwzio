@@ -1,6 +1,6 @@
 # Repository Map — GitHub 目录地图
 
-**UPDATED:** 2026-11-05
+**UPDATED:** 2026-12-10
 
 本文件回答一个问题：**这个仓库里什么是当前工作区，什么只是历史遗留？**
 
@@ -15,6 +15,8 @@
 - `workflows/`：标准工作流
 - `skills/runtime-dispatcher/SKILL.md`：制片技术路由真源；`tools/runtime_dispatcher.py`：轻量执行计划器
 - `skills/cinematic-papercraft/SKILL.md`：插画主导的电影化混合动画制作方法、镜头验收和 V3 案例；由 Runtime Dispatcher 按需调用
+- `skills/creative-pipeline/SKILL.md`：跨端创意、转译、接棒和归档协议；按需调用
+- `skills/procedural-ink-art/SKILL.md`：程序黑白插画与场景美术规程；Runtime Dispatcher 按需调用，非已安装统一引擎
 - `STORAGE_AND_RETENTION.md`：跨平台储存规则
 - `REPOSITORY_MAP.md`：本文件
 
@@ -22,6 +24,9 @@
 `SW-01 AgentCut` 当前代码与技术文档目录。
 
 这是历史原因保留的短名称；在所有 ProjectOS / Drive / Library / handoff 中仍以项目 ID `SW-01` 标识。除非单独执行迁移任务，不为了目录美观重命名此路径，避免破坏构建、workflow 或既有引用。
+
+### `CT-06_七智秘闻录/relay/`
+现有 CT-06 导演台代码入口；由该项目 PROJECT_HOME 管理，不列为 Frozen Legacy。
 
 ### `.github/`
 GitHub Actions 与仓库自动化。属于当前基础设施。
@@ -96,6 +101,7 @@ uinwzio/
 ├─ .github/                 # CI / automation
 ├─ 00_ProjectOS/            # 控制面 / PROJECT_HOME / workflow
 ├─ AgentCut/                # SW-01 当前代码
+├─ CT-06_七智秘闻录/relay/    # CT-06 导演台
 ├─ 90_Legacy/               # 已归档历史
 └─ [Frozen Legacy roots]    # 旧知识库，仅暂存，默认忽略
 ```
