@@ -27,6 +27,8 @@ Runtime Dispatcher 是决策规范，不是强制工具清单。AgentCut、Camer
 
 实际制作插画主导的动态漫、奇幻/旅行动画、抒情 MV，或涉及多深度环境、电影化运镜、角色融合、三维道具时，读取 `00_ProjectOS/skills/cinematic-papercraft/SKILL.md` 一次，再按本表选择后端。该 Skill 负责镜头制作与视觉验收；本 Dispatcher 仍负责工具/环境调度。纯基础剪辑无需加载；不强制更改系列风格。
 
+当实际制作纯程序黑白插画、1-bit 漫画背景、版画式遗迹或高反差场景资产时，按需读取 `00_ProjectOS/skills/procedural-ink-art/SKILL.md`。静态绘制优先 Python/Pillow 二值画布；动画按既有 spatial/basic 等路由合成。该 Skill 是美术与验收规程，不是已安装的统一绘图引擎；不新增强制 route kind，不自动调用图像生成模型，不改变现有系列风格。
+
 ## 路由表
 | kind / job | 首选 → 可用替代 | 限制 |
 |---|---|---|
