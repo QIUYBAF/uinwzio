@@ -1,6 +1,6 @@
 # AGENTS.md — ProjectOS execution rules
 
-**UPDATED:** 2026-12-09
+**UPDATED:** 2026-12-10
 
 This repository is used by both ChatGPT and Codex. Treat ChatGPT cloud context and Codex/local session history as separate memory domains. Never assume another session already knows the current project state.
 
@@ -17,6 +17,10 @@ The default goal is **minimum sufficient context**, not maximum repository aware
 7. If this session came from ChatGPT, use the supplied DELTA / TASK / acceptance criteria; do not reconstruct the whole prior conversation.
 
 For the detailed low-cost routing and search escalation rules, see `00_ProjectOS/CODEX_ROUTER.md`.
+
+## Creative pipeline and execution failover (task-specific)
+
+For cross-environment creative briefs, technical translation, production handoffs, executor failover or the user's "按照 ProjectOS 保存" shortcut, read `00_ProjectOS/skills/creative-pipeline/SKILL.md` once after routing. Default complex work: Chat → local Work (technical director) → Codex (primary executor) → review. Grace (independent dot) is both a long-running manager and a cloud fallback executor; Chat Pro can handle suitable standalone tasks. Verify actual access, quotas and dependencies; do not assume shared memory, unlimited resources, or new authorization. Preserve creative intent and use the existing handoff/SYNC_BACK contract. The save shortcut means actually route, preserve and verify necessary outputs and reusable lessons under existing policy, not mirror all three platforms. Ordinary single-environment work need not load this skill unless the shortcut or cross-environment work applies.
 
 ## Video production runtime dispatch (mandatory)
 
