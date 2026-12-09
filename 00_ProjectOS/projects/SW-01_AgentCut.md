@@ -92,3 +92,5 @@ AgentCut/agentcut.manifest.json
 - 2026-12-09 — Papercraft 三个可选组件（rig / scene / lighting）及23项通过测试入库，在 V4 真实短片运行。默认锁定已确认消失点；透视建议、人工作图/分层和程序几何验证结合。单图小幅蒙皮、约束深度场与近似 AO，不声称全自动拆件、完整三维或光追。AgentCut 主 release 与原生渲染入口不变。
 
 - 2026-12-09 — 新增可选 `papercraft_stage.py` / `papercraft_parts.py`（17 项新增测试通过），在《记忆的重量》V5 重渲染378帧，独立平面投影、深度测试、局部拆件和表情状态有效运行。固定轴/非相交透明与人工素材约束，未完成全角色绑定或任意三维场景；不修改 AgentCut 主 release/默认 renderer。详见 Cinematic Papercraft 1.3。
+
+- 2026-12-09 — 新增可选 `papercraft_finish.py` 与7项测试，真实接缝保护/透明杂点清理用于 V6；24项相关测试和108次实际素材保护检查通过。保持独立布景与原生接口，不声称完成语义抠图或完整角色绑定；调用见 Cinematic Papercraft 1.4。
