@@ -1,6 +1,6 @@
 # Project OS v1.4 — 统一工作制度
 
-**UPDATED:** 2026-12-07
+**UPDATED:** 2026-12-10
 
 > 目标：让 ChatGPT / Codex / 本地 / Google Drive / Library / GitHub / B站之间只传递最小必要信息，同时优化执行效率、AI额度、状态同步、关键素材保全及本地网络流量。素材安全、授权、隐私及已确认的交付质量是硬约束；不以节省资源为由丢弃唯一资产或降低交付标准。
 
@@ -185,6 +185,14 @@ AI 接手已有项目时：
 - 周维护关注实际效率损失、重复消耗、同步冲突、唯一资产风险和不必要本地传输，优先解决有证据的关键瓶颈。无实质问题只报告 healthy。
 
 - 「按默认规程上传审片」直接执行 [STORAGE_AND_RETENTION.md 第7节默认审片规程](STORAGE_AND_RETENTION.md)：现有获授权私有审片站低流量预览优先，Drive 专用预览兜底、保留母版，Library 只留轻量审片资料与反馈；提供流量估算，不重复询问普通审片规格。
+
+### 9.3 创意生产协议（2026-12-10）
+
+复杂创作默认采用 Chat（创意草样/脚本）→ 本地 Work（技术转译）→ Codex（主执行）→ Chat + 用户审片。独立 dot Grace 同时承担长期管理、云端并行工作和 Codex 不足时的备用执行；Chat Pro 可在适合的独立任务中合并阶段。按实际额度、环境与能力简并，不假设无限额度或跨端记忆共享。
+
+跨 AI 环境的创意、技术转译、接棒与恢复任务按需读取 [Creative Pipeline Protocol](skills/creative-pipeline/SKILL.md)；它位于 Runtime Dispatcher 之上，延用既有 PROJECT_HOME、DELTA/TASK/ACCEPTANCE 与 SYNC_BACK，不复制动态状态，不改变审批、权限和排程。
+
+「按照 ProjectOS 保存」（含 Project OS 等同义写法）直接执行该协议的保存快捷指令及现有归档规则；Agent 在已授权范围内自主沉淀必要成果与经验，不逐项请示，不做三端镜像。
 
 ## 10. 系列连续性规则
 
