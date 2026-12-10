@@ -69,6 +69,10 @@ Runtime Dispatcher 是决策规范，不是强制工具清单。AgentCut、Camer
 
 当实际镜头出现小块 alpha 杂点或不规则拆件接缝时，按 Cinematic Papercraft 1.4 使用 `AgentCut/agentcut/papercraft_finish.py`；由 Agent 标定真实固定区域和位移边界，保留细发丝，必要时补画遮挡面。统一画布重采样后再拆件；对齐并独立绘制表情状态。测试 `python -m pytest -q tests/test_papercraft_finish.py tests/test_papercraft_stage_parts.py`（AgentCut 目录）。无需改变原生 Renderer 或强制 route kind；实际视觉与测试共同决定采用。
 
+## 可选注册表情贴图（V7）
+
+同姿态原画的有限眨眼/表情修补优先按 Cinematic Papercraft 1.4.2 使用 `AgentCut/agentcut/papercraft_expression.py` 的 `apply_registered_rgb`；人工标定二值支持及注册位置，贴图只替换RGB、人物alpha保持不变。仅有局部瑕疵且旧镜头已验证时优先重生成实际受影响的区域/帧，利用原相机与时间码对齐，再用FFmpeg局部总装；未改镜头可在确认编码兼容及关键帧边界后复制码流，以实际解码、时序、对比证据验收。不为调用工具而重新渲染整片；若画面不自然则减少或取消不必要动作。测试入口见对应Skill，不改变原生Renderer及主release。
+
 ## 跨环境与机器调用
 Chat / Work / Codex / dots 使用同一 GitHub 真源和同一张表，不依赖聊天记忆；需要仓库访问或 checkout，以及实际可执行环境。只有当前能访问、能运行的工具才标 available。无 Python 时按表人工规划，无法渲染的镜头保留 OPEN 并用最小 handoff 传给合适环境；不声称其他环境自动安装或同步 Skill。
 ```json

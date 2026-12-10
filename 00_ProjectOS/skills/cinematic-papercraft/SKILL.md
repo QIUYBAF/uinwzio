@@ -3,8 +3,8 @@ name: cinematic-papercraft
 description: Film-quality hybrid 2D/2.5D animation craft for illustration-led dynamic comics, fantasy, travel, quiet narrative scenes and MVs. Use when layered perspective, camera motion, environmental integration, textured 3D props, focus or limited character performance matter; preserve project-specific art direction. Pair with runtime-dispatcher.
 ---
 # Cinematic Papercraft — 电影化纸片动画
-**VERSION:** 1.4.1  
-**UPDATED:** 2026-12-09  
+**VERSION:** 1.4.2  
+**UPDATED:** 2026-12-10  
 **EVIDENCE:** CT-05 / MEMORY-WEIGHT V3（《记忆的重量》空间修正版）；用户实看后明确认可立体感。不是全动画或任意角度三维场景的完成证明。
 
 ## V4 审片后的优先规则（覆盖下文较旧建议）
@@ -25,6 +25,13 @@ V5 按 V4 审片反馈优先解决全图液化与角色连带变形；保留 V3 
 - CT-05 / MEMORY-WEIGHT V5：20秒1080p24，重新渲染378帧，全部有限深度画面覆盖100%，另复用102帧书页镜头；1080p/720p各480帧、完整解码通过。覆盖率不证明美术与透视全面合格。实际编码抽帧2.50、7.10、11.65、17.10秒及路径起中末检查，未主观完整观看/试听，待用户审片。
 - V5 素材主要为既有 Imagine 原画经人工裁分、透视校正后的独立纹理，新增程序绘制石地面/远景与人工重绘眼睑状态；两次图像生成未返回可用纹理，未采用。不要误称所有素材已重新独立生成。布景美术较旧版简化，部分书架重复纹理、平面道具和窗外简化，仍需评估。优先在实际镜头按需补画独立资产，而非用程序恢复不存在的细节；美术与几何分开验收。
 - 复用时保持 V4 反馈优先规则：独立分层与局部素材是质量默认路线，但新工具 opt-in；简单镜头可继续用较轻方案。只有实测效果优于旧方案才提升默认地位。源工程与原始素材归私有 Drive，不在公开代码仓保存私有图片或链接。
+
+## V7 局部注册表情与克制眨眼（2026-12-10）
+
+- 可选通用组件 `AgentCut/agentcut/papercraft_expression.py` 的 `apply_registered_rgb(base,patch,xy)`：两者均为 uint8 straight RGBA；xy 为整数原画注册坐标。patch alpha 是二值支持范围而非合成透明度，羽化事先烘焙进补绘RGB；仅替换支持区RGB，原人物alpha、位置及范围外像素不变；禁止越界、半透明支持值、在原完全透明像素上绘制。完成后再按原角色流程预乘并统一缩放、绑定。组件不自动识别头发或配准面部，必须人工校验支持区域、旧眼睑残留及前发遮挡；原有眼线覆盖发丝处需补画真实发丝而非贴肤色块。
+- CT-05 V07 使用原画坐标上五幅局部状态（睁眼及四种闭合程度）；取消arrival两次眨眼，realization仅一次约0.29秒短眨眼，实际全闭合2帧。旧38帧非睁眼变为7帧，保持其余表演及运镜。38帧按原摄影机投影重生成局部眼部并替换已编码原镜头对应区域，羽化在变动区外；两个无改动镜头流复制。适用前提：同姿态原画、相机与时间码严格一致，已确认眼部处于可见面；非任意姿态重定向、运动捕捉或通用自动补帧。
+- 8项新测试和24项旧回归全部通过；实际四个新状态alpha与支持区外原像素完全相同，通用模块替换前后结果完全一致，12组原睁眼渲染一致。高清480帧、24fps、20秒；书页与离开共240帧解码逐像素相同，AAC码流相同。受改两镜重新编码，非ROI仍有轻微编码差异。720p代理480帧解码通过。实看编码局部抽帧、连续眨眼9帧及AB闭眼帧，未正常速度主观完整观看/试听；邻近发丝重建仍为近似，待用户审片，不声称眨眼彻底合格。
+- `cd AgentCut && python -m pytest -q tests/test_papercraft_expression.py tests/test_papercraft_finish.py tests/test_papercraft_stage_parts.py`。通用程序依赖NumPy；单镜头局部补绘可使用Pillow/OpenCV，按需SciPy，不强制安装。源增量工程与1080p在私有Drive、轻量720p和AB在Library；原V06源包及成片为增量依赖，避免重复归档。可复用组件保持opt-in，用户认可后停止对应缺陷迭代。
 
 ## V6 审片补充：自然眨眼优先于频率（2026-12-09）
 
