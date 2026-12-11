@@ -8,7 +8,7 @@
 
 | ID | 项目 | 状态（按 PROJECT_HOME） | PROJECT_HOME |
 |---|---|---|---|
-| CT-01 | 她们仍在旅行 | ACTIVE；Last Camp V4R 待修16:9封面/待审；相对论稿12/8已在主页显示公开，BVID/版本映射待核 | [入口](projects/CT-01_她们仍在旅行.md) |
+| CT-01 | 她们仍在旅行 | ACTIVE；《少女终末露营》V3谱系稿已于12/2公开（BV1uokvzgESW）；V4R是后续候选，仍待修16:9封面/审片；相对论稿12/8公开，BVID/版本映射待核 | [入口](projects/CT-01_她们仍在旅行.md) |
 | CT-02 | 结束乐队×Minecraft | WAITING；低负担纸面节拍卡备选 | [入口](projects/CT-02_结束乐队xMinecraft.md) |
 | CT-03 | 纯手绘 / 插画 | WAITING；12月7日暂停期限已过，未见恢复评审证据；代码插画实验独立 | [入口](projects/CT-03_纯手绘插画.md) |
 | CT-05 | AI拟人百合 | ACTIVE；SLEEP-POD V06 4K30双语文件存在；12/4《GPT分床位》公开稿疑似对应，BVID/manifest/音轨验收待核；MEMORY-WEIGHT 独立技术迭代不替代主交付 | [入口](projects/CT-05_AI拟人百合.md) |
