@@ -9,7 +9,7 @@
 | ID | 项目 | 状态（按 PROJECT_HOME） | PROJECT_HOME |
 |---|---|---|---|
 | CT-01 | 她们仍在旅行 | ACTIVE；《少女终末露营》V3谱系稿已于12/2公开（BV1uokvzgESW）；V4R是后续候选，仍待修16:9封面/审片；相对论稿12/8公开，BVID/版本映射待核 | [入口](projects/CT-01_她们仍在旅行.md) |
-| CT-02 | 结束乐队×Minecraft | WAITING；低负担纸面节拍卡备选 | [入口](projects/CT-02_结束乐队xMinecraft.md) |
+| CT-02 | 结束乐队×Minecraft | WAITING；备案候选「波奇的自动登场装置」30–45秒短篇；未激活 | [入口](projects/CT-02_结束乐队xMinecraft.md) |
 | CT-03 | 纯手绘 / 插画 | WAITING；12月7日暂停期限已过，未见恢复评审证据；代码插画实验独立 | [入口](projects/CT-03_纯手绘插画.md) |
 | CT-05 | AI拟人百合 | ACTIVE；SLEEP-POD V06 4K30双语文件存在；12/4《GPT分床位》公开稿疑似对应，BVID/manifest/音轨验收待核；MEMORY-WEIGHT 独立技术迭代不替代主交付 | [入口](projects/CT-05_AI拟人百合.md) |
 | CT-06 | 七智秘闻录 | ACTIVE / READY（赛前采访准备阶段；正式赛果未核） | [入口](projects/CT-06_七智秘闻录.md) |
@@ -40,6 +40,7 @@
 - CT-05《记忆的重量》V6 的独立试验成果、限制及下一轮眼部改进见 PROJECT_HOME；另见 SLEEP-POD V06 文件存在的记录，勿从版本名推断正式配音或发布完成。
 - OPS-01 唯一台账已追加12/12主页截图：1008粉、2.5万获赞、29.9万播放、视频区130条；完整创作中心后台最新直接采样仍为12/06。三条新稿先以未解析BVID登记；主页卡片播放数不冒充72h/7d/30d节点。
 - OPS-01 12/12下一期选题研究将CT-01「MOSS把人类文明存进黑洞，真的靠谱吗？」列为第一候选；仅研究建议，不改变CT-01《Last Camp》V4R封面修订这一唯一NEXT，也不分配新重制作位。
+- 12/12 01:36选题续记：CT-01黑洞题目升级为约4–5分钟深度版（面积熵、霍金辐射、信息悖论/Page曲线）；CT-02登记30–45秒《波奇的自动登场装置》备案，仍WAITING，不改变唯一NEXT。
 - 12月10日新增 `procedural-ink-art` Skill，已接入 Runtime Dispatcher 按需调用；技能规程不等于已实现统一绘图引擎。
 
 ## 调度规则
