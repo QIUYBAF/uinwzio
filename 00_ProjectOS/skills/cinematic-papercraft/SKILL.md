@@ -3,9 +3,15 @@ name: cinematic-papercraft
 description: Film-quality hybrid 2D/2.5D animation craft for illustration-led dynamic comics, fantasy, travel, quiet narrative scenes and MVs. Use when layered perspective, camera motion, environmental integration, textured 3D props, focus or limited character performance matter; preserve project-specific art direction. Pair with runtime-dispatcher.
 ---
 # Cinematic Papercraft — 电影化纸片动画
-**VERSION:** 1.4.2  
-**UPDATED:** 2026-12-10  
+**VERSION:** 1.4.3  
+**UPDATED:** 2026-12-11  
 **EVIDENCE:** CT-05 / MEMORY-WEIGHT V3（《记忆的重量》空间修正版）；用户实看后明确认可立体感。不是全动画或任意角度三维场景的完成证明。
+
+## V08 镜头之间的美术连续性（2026-12-11）
+
+全景已存在明确的木桌和酒红金纹桌布时，特写不应无理由退回空白程序平面。先对照实际全景和特写编码画面，选用已存在的材质、色系和纹饰；在原平面UV坐标上补画低对比木纹、织物及接触暗部，使纹理随原摄影机而非屏幕移动。只有实际视觉对照有收益才采用；不为更新通用组件重建已成立的几何。薄布可作为原桌面材质近似；有明显厚度、悬垂或遮挡变化时应另建几何，不把纹理当真实布料仿真。保留原书页UV、相机、道具与音轨；比较起、中、末编码画面并核验未改镜头的解码哈希。
+
+CT-05 V08 实测：V07基线眨眼连续9帧未见明显遮挡破绽，保留原表演。书页镜头专用 `book_surface_v8.py` 继承V06 Book，只替换桌面材质；依赖原Python/Pillow/NumPy/OpenCV及FFmpeg。 `make_v8.py` 仅渲染102帧并与V07其他镜头及AAC流拼接； `test_book_surface_v8.py` 检查102组书页姿态/弧长、原贴图、代理可见变化和地板保护，连旧回归26项通过。高清378帧逐像素相等，音轨码流相等，两规格完整解码，AB起中末实看通过；未主观正常速度完整观看/试听。桌旗样式为人工程序绘制的近似，不是全景原画精准复刻，桌面大小未改。三个脚本和测试留私有V08增量工程（依赖V06源包、V07成片），不新建通用模块或修改稳定入口。实际审片无新问题则停止，不因日更继续加特效。
 
 ## V4 审片后的优先规则（覆盖下文较旧建议）
 
