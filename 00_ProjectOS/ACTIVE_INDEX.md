@@ -1,6 +1,6 @@
 # ACTIVE INDEX — 跨项目状态板
 
-**UPDATED / CONTROL_PLANE_CHECKED:** 2026-12-10（Asia/Shanghai）
+**UPDATED / CONTROL_PLANE_CHECKED:** 2026-12-12（Asia/Shanghai）
 
 > 调度与跨项目定位入口；状态与唯一 NEXT 以各 PROJECT_HOME 为准。已知 ID 直达项目，未知 ID 先读 CODEX_ROUTER.md。本次是技术治理及资产归位，不是重新召开周决策会，不因存在新文件自动切换制作优先级、宣告验收或发布。
 
@@ -8,10 +8,10 @@
 
 | ID | 项目 | 状态（按 PROJECT_HOME） | PROJECT_HOME |
 |---|---|---|---|
-| CT-01 | 她们仍在旅行 | ACTIVE；Last Camp V4R 待修16:9封面/待审 | [入口](projects/CT-01_她们仍在旅行.md) |
+| CT-01 | 她们仍在旅行 | ACTIVE；Last Camp V4R 待修16:9封面/待审；相对论稿12/8已在主页显示公开，BVID/版本映射待核 | [入口](projects/CT-01_她们仍在旅行.md) |
 | CT-02 | 结束乐队×Minecraft | WAITING；低负担纸面节拍卡备选 | [入口](projects/CT-02_结束乐队xMinecraft.md) |
 | CT-03 | 纯手绘 / 插画 | WAITING；12月7日暂停期限已过，未见恢复评审证据；代码插画实验独立 | [入口](projects/CT-03_纯手绘插画.md) |
-| CT-05 | AI拟人百合 | ACTIVE；SLEEP-POD 正式配音/验收未闭环；MEMORY-WEIGHT 独立技术迭代不替代主交付 | [入口](projects/CT-05_AI拟人百合.md) |
+| CT-05 | AI拟人百合 | ACTIVE；SLEEP-POD V06 4K30双语文件存在；12/4《GPT分床位》公开稿疑似对应，BVID/manifest/音轨验收待核；MEMORY-WEIGHT 独立技术迭代不替代主交付 | [入口](projects/CT-05_AI拟人百合.md) |
 | CT-06 | 七智秘闻录 | ACTIVE / READY（赛前采访准备阶段；正式赛果未核） | [入口](projects/CT-06_七智秘闻录.md) |
 | IP-01 | 异象研究 | WAITING | [入口](projects/IP-01_异象研究.md) |
 
@@ -27,8 +27,8 @@
 
 | 临时入口 | 状态 / 边界 |
 |---|---|
-| ONEBIT-REVIEW（机械圣堂代码艺术实验） | 已有独立审片与交接，待审，不自动发布；UNASSIGNED，暂不并入 CT-03 或新增长期栏目。 |
-| GPT-FRIEREN-MV（葬送的GPT） | 工程与审片资产已归入私有工作目录；保留版本依赖，未确认最终验收或正式项目身份。 |
+| ONEBIT-REVIEW（机械圣堂代码艺术实验） | 已公开发布；12/12主页截图显示4小时前、66播放/0评论；BVID与精确pubdate待核，技术验收另记；UNASSIGNED，不并入CT-03或新增长期栏目。 |
+| GPT-FRIEREN-MV（葬送的GPT） | 已公开发布；12/12主页截图显示3天前、527播放/0评论；BVID与精确pubdate、最终验收仍待核；保持UNASSIGNED。 |
 | Backrooms 跨作品动态漫 | WAITING / NEEDS-HUMAN；旧 v06 和源工程保全。 |
 | 每日离线网页游戏 / 互动短篇 | 实验 / NEEDS-HUMAN；不提升为新长期栏目。 |
 
@@ -38,7 +38,7 @@
 - 上次有据的周调度：CT-01《Last Camp》16:9封面修订为主交付、CT-02 30–45秒节拍卡为低负担备选。12月4日状态板中的具体日期计划已过期，不重复当作本周新指令；新的产能决定沿用 OPS-01 和下一次现有周决策会，不自动恢复 WAITING。
 - CT-01 相对论 V4 的4K候选、1080p审片及双比例封面文件已归位；未在本次治理中复核视频内容、B站发布证据或最终验收，不替换既有主任务。
 - CT-05《记忆的重量》V6 的独立试验成果、限制及下一轮眼部改进见 PROJECT_HOME；另见 SLEEP-POD V06 文件存在的记录，勿从版本名推断正式配音或发布完成。
-- OPS-01 账号数据、逐稿采样、直播回采只认既有唯一台账；本次未重采数据，不把旧数字显示成当前值。
+- OPS-01 唯一台账已追加12/12主页截图：1008粉、2.5万获赞、29.9万播放、视频区130条；完整创作中心后台最新直接采样仍为12/06。三条新稿先以未解析BVID登记；主页卡片播放数不冒充72h/7d/30d节点。
 - 12月10日新增 `procedural-ink-art` Skill，已接入 Runtime Dispatcher 按需调用；技能规程不等于已实现统一绘图引擎。
 
 ## 调度规则
