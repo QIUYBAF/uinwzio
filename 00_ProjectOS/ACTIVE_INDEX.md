@@ -6,7 +6,7 @@
 
 ## 当前唯一重制作 / P0
 
-**GPT63-REVIEW — OrangeBench 第一期 / GPT-6.3 Astra（Max） 专场（ACTIVE / P0，2026-12-12 用户明确决定）。** 共8道正式题（选题已全部完成，实际题版与计分证据待核），仅收录6.3 Max；因usage限制不新做多模型横评。三重定位：6.3 Max模型介绍、OrangeBench体系首次介绍、第一批8件6.3创意作品展。临时单期冲刺挂在 [OPS-01 §14](projects/OPS-01_B站运营发布.md#14-2026-12-12-0544-用户决策gpt63-review临时-p0-制片冲刺)，不另立永久CT栏目。唯一制片NEXT：主创审看 OB-EP001 / OrangeBench 单模型14分42秒首版（12/12 09:48已交审，未投稿），仅按实际反馈修订；OB-M001 GPT-6.3 Astra / Max保持PILOT、正式成绩待核；详见 [OPS-01 §15](projects/OPS-01_B站运营发布.md)。其他项目保留原PROJECT_HOME状态与NEXT，但暂不占重制作位；P0交付发布并登记或用户另行决策后重新调度。
+**GPT63-REVIEW / OB-EP001 制作已完成。** [单模型八件作品展映](https://www.bilibili.com/video/BV1NcyAzLEXc/) 已于 12 月 12 日 20:30:00 公开，R2 已登记至 OPS-01 台账。作品试评保留 PILOT / PENDING。当前 NEXT 是跟踪 [OPS-01 §15](projects/OPS-01_B站运营发布.md) 的 72h 等节点。临时制片冲刺结束，下一重制作待周决策。各 CT 原状态、素材和 NEXT 保留。
 
 ## 内容 / 视频
 
