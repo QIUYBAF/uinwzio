@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>橙酱审片室</title>
+<style>
+:root{color-scheme:dark;--a:#ffc27e;--l:#f2f4fc;--m:#a9b4c8;--g:#303641;--f:#10151e;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;background:#0a0c11;color:var(--l)}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 40% 0,#18233470,transparent 55%);min-height:100vh}a{color:inherit;text-decoration:none}header,main,footer{max-width:1810px;width:94%;margin:auto}header,.row,nav,footer,.tags,#summary{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{padding:19px 0 22px;justify-content:space-between}header b{font-size:1.23em}header small{border-left:1px solid var(--g);padding-left:16px;color:var(--m)}
+svg{vertical-align:middle;margin-right:10px}button,.link,textarea,select{font:inherit;color:inherit;border:1px solid #343c49;background:var(--f);padding:9px 14px;border-radius:12px;cursor:pointer}button:hover,.link:hover{background:#252c37;border-color:#505764}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--a)}.accent{color:#211406;font-weight:700;background:var(--a);border-color:transparent}.accent:hover{background:#ffdcaa;color:#201515}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,24%,370px);gap:22px}video{display:block;background:black;width:100%;aspect-ratio:16/9;border-radius:15px}article{min-width:0}
+aside{display:flex;flex-direction:column;background:#1419238a;border:1px solid #2a303c;border-radius:20px;min-height:0;max-height:min(84vh,1030px);overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--g);padding:0 15px} .tabs button{font-weight:650;flex:1;padding:17px 6px;background:transparent;border:0;border-radius:0;border-bottom:2px solid transparent;color:var(--m)}.tabs button[aria-selected="true"]{color:var(--a);border-color:var(--a)}
+#chapters,#notes{overflow:auto;padding:11px;scrollbar-width:thin;flex:auto}
+.chapter{display:flex;width:100%;align-items:center;text-align:left;gap:13px;padding:13px 11px;border:1px solid transparent;background:transparent}
+.chapter .time{font:600 14px Consolas,monospace;letter-spacing:.02em;color:#aabbd3}
+.chapter .name{font-size:15px;font-weight:620}.chapter small{display:block;font-size:12px;color:var(--m);margin-top:2px}.chapter.is-active{background:#fcb25b13;border-color:#ffb87942;color:#ffddba}.chapter.is-active .time{color:var(--a)}
+#summary{margin:14px 0 10px;justify-content:space-between}.now{font-weight:650;color:var(--a)}#time{font:700 18px Consolas,monospace;font-variant-numeric:tabular-nums}nav,.tags{gap:8px}nav button{font-size:13px;padding:6px 12px}
+#marks{margin-top:14px;display:flex;gap:4px}#marks button{height:6px;border:0;border-radius:4px;background:#455267;padding:0;min-width:1px}#marks button.past{background:#bd874f}#marks button.live{background:var(--a)}
+h1{font-size:clamp(21px,1.8vw,31px);letter-spacing:-.02em;margin:18px 0 4px}p{color:var(--m);margin:5px 0 18px}form{display:flex;gap:10px;align-items:stretch;margin-top:18px}
+textarea{flex:1;min-width:0;min-height:67px;resize:vertical;cursor:text}.muted{font-size:13px;color:var(--m)}.note{padding:12px 10px;border-bottom:1px solid var(--g)}.note p{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--l);margin:8px 0 3px}.note .del{float:right;color:var(--m);font-size:12px}.note button{border:0;padding:4px 6px;color:var(--a)}aside .foot{border-top:1px solid var(--g);padding:13px 15px}#save{display:block;width:100%}#noteinfo{padding:6px 0 0;text-align:center}footer{font-size:13px;color:var(--m);border-top:1px solid var(--g);margin-top:30px;padding:18px 0 28px;justify-content:space-between}
+@media(max-width:910px){main{display:block}aside{max-height:66vh;margin-top:20px}header{padding:14px 0}header small{display:none}header b{font-size:17px}.link{font-size:13px;padding:7px 10px}#summary{gap:7px}.now{font-size:13px}#time{font-size:15px}form{gap:6px}form button{font-size:14px;max-width:100px;padding:5px 9px}video{border-radius:9px}nav button{padding:6px 9px}h1{font-size:clamp(16px,4.48vw,21px)}p{font-size:12px}main,header,footer{width:94vw}.chapter{padding:10px}}
+</style></head><body>
+<header><div class="row"><b><svg width="37" height="33" viewBox="0 0 45 36"><circle cx="22" cy="18" r="14" fill="#ffab50"/><circle cx="25" cy="14" r="6" fill="#ffd89c"/><ellipse cx="22" cy="18" rx="21.5" ry="5.5" stroke="#fff4dc" fill="none" stroke-width="2" transform="rotate(-24 22 18)"/></svg>橙酱审片室</b><small>本地审片　/　未发布</small></div>
+<div class="tags"><a class="link" id="cc" download>中文字幕</a><button class="link" id="hd">切换 4K</button></div></header>
+<main><article>
+<video id="screen" controls playsinline preload="metadata"></video>
+<div id="marks"></div>
+<div id="summary"><div id="time">00:00:00</div><div class="now"></div>
+<nav><button id="prev" title="暂停并往前一帧">−1 帧</button><button id="next" title="暂停并往后一帧">+1 帧</button><button id="rew">回看 5 秒</button><button id="play">播放</button></nav></div>
+<h1></h1><p id="subhead"></p>
+<form><textarea name="memo" aria-label="写下修改意见" placeholder="点这里暂停，写下当前画面的修改意见。Ctrl + Enter 保存。" maxlength="4096"></textarea><button class="accent" type="submit">记在这一帧</button></form>
+<div id="info" class="muted" role="status">空格播放或暂停　·　左右键跳 5 秒　·　逗号和句号逐帧</div>
+</article><aside><div class="tabs"><button aria-selected="true" id="toc">章节</button><button aria-selected="false" id="notetab">批注（0）</button></div>
+<div id="chapters"></div><div id="notes" hidden></div>
+<div class="foot"><button id="save">导出带时间码的批注</button><div id="noteinfo" class="muted">只保存在本机浏览器，建议审完导出</div></div></aside></main>
+<footer><span id="fine"></span><div class="tags" id="links"></div></footer>
+<script type="application/json" id="configuration">@@SCREENING_CONFIG@@</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),cfg=JSON.parse($('#configuration').textContent),data=cfg.chapters,v=$('video'),form=$('form'),field=$('textarea'),msg=$('#info');
+const key=cfg.reviewKey+':'+cfg.edition+':notes',fps=cfg.fps,lengthSec=cfg.frames/fps;
+const sources=[[cfg.resolution,cfg.preview],...(cfg.high||[])];
+const pad=x=>String(x).padStart(2,'0'),mmss=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t)%60);
+const frame=t=>Math.min(cfg.frames-1,Math.max(0,Math.floor(t*fps+.00015)));
+const tc=t=>mmss(frame(t)/fps)+':'+pad(frame(t)%fps);
+let marks=[],held=null,shown=null,requested=null,quality=0,restoring=null;
+document.title='橙酱审片室 · '+cfg.series;
+$('h1').textContent=cfg.title;$('#fine').textContent=cfg.footnote||'';
+$('#hd').hidden=sources.length<2;$('#cc').hidden=!cfg.subtitle;if(cfg.subtitle)$('#cc').href=cfg.subtitle;
+for(const [name,url] of cfg.links||[]){let a=document.createElement('a');a.textContent=name;a.href=url;$('#links').append(a)}
+try{const old=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(old))marks=old.filter(m=>m&&Number.isFinite(m.t)&&typeof m.text==='string')}catch{}
+function setHeading(){
+ $('#subhead').textContent=[cfg.series,cfg.credit,sources[quality][0]+' · '+fps+' fps',mmss(lengthSec)].filter(Boolean).join('　/　');
+ $('#hd').textContent=quality?'切回 '+cfg.resolution:'切换 4K';
+}
+function play(){v.play().catch(e=>{if(e.name==='NotAllowedError')msg.textContent='请点播放键继续'})}
+function pause(){v.pause()}
+function toggle(){if(v.paused)play();else pause()}
+function current(){
+ if(requested!==null&&Math.abs(v.currentTime-requested)<.6/fps)return requested;
+ if(shown!==null&&Math.abs(v.currentTime-shown)<1.05/fps)return shown;
+ return frame(v.currentTime)/fps;
+}
+function seek(t){
+ let n=frame(t);requested=n/fps;
+ v.currentTime=(n+.01)/fps;
+ update()
+}
+function step(d){pause();seek((frame(current())+d)/fps)}
+if(v.requestVideoFrameCallback){
+ let catchUp=(ts,info)=>{shown=info.mediaTime;if(v.paused)update();v.requestVideoFrameCallback(catchUp)};
+ v.requestVideoFrameCallback(catchUp)
+}
+v.addEventListener('play',()=>{requested=null});
+v.addEventListener('seeking',()=>{if(!v.paused||requested===null||Math.abs(v.currentTime-requested)>.6/fps)requested=null});
+function loadQuality(n){
+ quality=n;shown=null;requested=null;
+ let u=new URL(sources[n][1],document.baseURI);v.src=u.href;setHeading();v.load()
+}
+$('#hd').onclick=()=>{
+ if(restoring)return;
+ restoring={time:current(),resume:!v.paused};
+ pause();$('#hd').disabled=true;msg.textContent='正在切换清晰度…';loadQuality(quality?0:1)
+};
+function loadError(){
+ if(quality>0){
+  if(!restoring)restoring={time:v.currentTime||0,resume:false};
+  if(quality+1<sources.length){loadQuality(quality+1);return}
+  restoring.fallback=true;loadQuality(0);return
+ }
+ restoring=null;$('#hd').disabled=false;msg.textContent='找不到审片视频，或浏览器不支持此格式。请核对文件位置。'
+}
+v.addEventListener('error',loadError);
+v.addEventListener('loadedmetadata',()=>{
+ if(!Number.isFinite(v.duration)||Math.abs(v.duration-lengthSec)>.5/fps){if(quality)loadError();else msg.textContent='审片版时长不符，请核对版本。';return}
+ if(restoring){
+   const state=restoring;restoring=null;seek(state.time);$('#hd').disabled=false;
+   msg.textContent=state.fallback?'本机浏览器无法播放 4K，已回到审片版。':'已切换到 '+sources[quality][0]+'，批注沿用同一时间码。';
+   if(state.resume)play()
+ }
+});
+function btn(text,h){let b=document.createElement('button');b.textContent=text;b.onclick=h;return b}
+data.forEach(([t,title,sub],i)=>{
+ let go=()=>{seek(t);if(v.paused)play()},b=btn('',go),bar=btn('',go);
+ b.className='chapter';
+ const time=document.createElement('span'),name=document.createElement('span'),detail=document.createElement('small');
+ time.className='time';time.textContent=mmss(t);name.className='name';name.textContent=title;detail.textContent=sub||'';
+ name.append(detail);b.append(time,name);
+ $('#chapters').append(b);bar.style.flex=(data[i+1]?.[0]||lengthSec)-t;bar.title=title;bar.setAttribute('aria-label',title);$('#marks').append(bar)
+});
+function tabs(note){$('#chapters').hidden=note;$('#notes').hidden=!note;$('#toc').setAttribute('aria-selected',!note);$('#notetab').setAttribute('aria-selected',note)}
+function update(){
+ let i=data.findLastIndex(row=>row[0]<=current());i=Math.max(0,i);
+ $('#time').textContent=tc(current())+' / '+mmss(lengthSec);$('.now').textContent=data[i][1];$('#play').textContent=v.paused?'播放':'暂停';
+ for(let n=0;n<data.length;n++){$('#chapters').children[n].classList.toggle('is-active',n===i);$('#marks').children[n].className=n<i?'past':n===i?'live':''}
+}
+function draw(){
+ marks.sort((a,b)=>a.t-b.t);$('#notes').replaceChildren();$('#notetab').textContent='批注（'+marks.length+'）';
+ if(!marks.length)$('#notes').textContent='还没有批注。点画面下方的输入框就能记录。';
+ for(const [i,m] of marks.entries()){let item=document.createElement('section');item.className='note';let del=btn('移除',()=>{marks.splice(i,1);persist()});del.className='del';
+ let p=document.createElement('p');p.textContent=m.text;
+ item.append(del,btn(tc(m.t)+'  ↗',()=>{pause();seek(m.t)}),p);$('#notes').append(item)}
+}
+function persist(){try{localStorage.setItem(key,JSON.stringify(marks))}catch{$('#noteinfo').textContent='浏览器不允许本地保存，请在关闭前导出'}draw()}
+field.onfocus=()=>{pause();if(!field.value.trim())held=current()};
+form.onsubmit=e=>{e.preventDefault();if(!field.value.trim()){field.focus();return}
+ let t=held??current();marks.push({t,text:field.value.trim()});field.value='';field.blur();held=null;persist();tabs(true);msg.textContent='已记录在 '+tc(t)};
+$('#toc').onclick=()=>tabs(false);$('#notetab').onclick=()=>tabs(true);
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#rew').onclick=()=>seek(v.currentTime-5);$('#play').onclick=toggle;
+$('#save').onclick=()=>{if(!marks.length){tabs(true);msg.textContent='还没有要导出的批注。';return}
+ let body='# '+cfg.series+' · 审片批注\n\n版本 '+cfg.edition+'　/　分:秒:帧，'+fps+' fps\n\n'+marks.map(m=>'- '+tc(m.t)+'　'+m.text.replaceAll('\n','\n  ')).join('\n');
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+body],{type:'text/markdown;charset=utf-8'}));link.download=cfg.reviewKey+'-审片批注.md';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)};
+document.addEventListener('keydown',e=>{if(e.target===field){if((e.ctrlKey||e.metaKey)&&e.key==='Enter')form.requestSubmit();return}
+ if(e.target===v||e.ctrlKey||e.altKey||e.metaKey)return;
+ let h={' ':toggle,',':()=>step(-1),'.':()=>step(1),ArrowRight:()=>seek(v.currentTime+5),ArrowLeft:()=>seek(v.currentTime-5)}[e.key];if(h){e.preventDefault();h()}});
+for(let n of ['timeupdate','pause','play','seeked','loadedmetadata'])v.addEventListener(n,update);
+if(cfg.poster)v.poster=cfg.poster;
+draw();update();loadQuality(0)
+</script></body></html>
