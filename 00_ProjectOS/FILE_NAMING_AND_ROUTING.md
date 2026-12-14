@@ -1,7 +1,7 @@
 # File Naming & Routing — 文件归属与跨平台路由标准
 
 **VERSION:** ProjectOS v1.3  
-**UPDATED:** 2026-09-09
+**UPDATED:** 2026-12-15
 
 ## 1. 原则
 
@@ -29,6 +29,8 @@
 - `SW-01` AgentCut
 - `SW-02` RNGtuber
 - `OPS-01` B站运营
+
+主创素材特别路由：`CREATOR-NN` 为跨项目藏品编号，不是 ACTIVE 项目编号。保留现有四段式命名，使用作品的稳定 TRACK 与 RAW/SOURCE 等原件角色；按 [STORAGE_AND_RETENTION.md §2.2](STORAGE_AND_RETENTION.md) 进入 Drive 的 `04_主创素材/CREATOR-NN__作品名/`。不得以 AI 改写或摘要替代原件，不在公开仓库保存私有素材或索引。
 
 ### TRACK — 业务分支
 这里的 TRACK **不是 Git branch**。它表示项目内可稳定识别的业务分支、期数或子项目，例如：
