@@ -1,6 +1,6 @@
 # Project OS v1.4 — 统一工作制度
 
-**UPDATED:** 2026-12-10
+**UPDATED:** 2026-12-15
 
 > 目标：让 ChatGPT / Codex / 本地 / Google Drive / Library / GitHub / B站之间只传递最小必要信息，同时优化执行效率、AI额度、状态同步、关键素材保全及本地网络流量。素材安全、授权、隐私及已确认的交付质量是硬约束；不以节省资源为由丢弃唯一资产或降低交付标准。
 
@@ -22,6 +22,10 @@
 - [Drive OPS-01 唯一数据台账](https://drive.google.com/file/d/1sj-g2T_yjGA7ErlBJb4VJN2tNhoHZflG/view) — B站已发布作品、阶段快照与待采队列；不要在入口摘要造第二份台账。
 
 维护时只在这些固定身份实际变化时更新链接。客户端本机资产、Drive 交付、Library 摘要、GitHub 状态不得因名称相近而互相覆盖。
+
+### 主创素材（Creator Assets）
+
+Drive 的 `04_主创素材/` 是跨项目独立的原件保全区，不参与 ACTIVE 制作排程。主创明确指定的原创小说、诗文、角色与世界观设定、手绘、摄影等重要创作原件，分配稳定的 `CREATOR-NN` 藏品编号；原件与 AI 衍生稿严格区分。保护、命名、隐私与维护规则见 [STORAGE_AND_RETENTION.md §2.2](STORAGE_AND_RETENTION.md)。公开 GitHub 仅存通用制度，私有素材与索引归 Drive。
 
 ## 2. 记忆边界：默认不共享
 
@@ -229,7 +233,7 @@ AI 接手已有项目时：
 Library 根目录历史散件按 Legacy 处理，不参与正常检索。
 
 ### Drive
-`00_项目管理 / 01_进行中 / 02_发布交付 / 03_原始素材 / 90_归档 / 99_待整理`
+`00_项目管理 / 01_进行中 / 02_发布交付 / 03_原始素材 / 04_主创素材 / 90_归档 / 99_待整理`
 
 ### GitHub
 常规执行逻辑入口：`CODEX_ROUTER.md -> PROJECT_HOME -> task files`。
