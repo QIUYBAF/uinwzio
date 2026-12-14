@@ -1,12 +1,12 @@
 # ACTIVE INDEX — 跨项目状态板
 
-**UPDATED / CONTROL_PLANE_CHECKED:** 2026-12-12（Asia/Shanghai）
+**UPDATED / CONTROL_PLANE_CHECKED:** 2026-12-14（Asia/Shanghai）
 
 > 调度与跨项目定位入口；状态与唯一 NEXT 以各 PROJECT_HOME 为准。已知 ID 直达项目，未知 ID 先读 CODEX_ROUTER.md。本次是技术治理及资产归位，不是重新召开周决策会，不因存在新文件自动切换制作优先级、宣告验收或发布。
 
 ## 当前唯一重制作 / P0
 
-**GPT63-REVIEW / OB-EP001 制作已完成。** [单模型八件作品展映](https://www.bilibili.com/video/BV1NcyAzLEXc/) 已于 12 月 12 日 20:30:00 公开，R2 已登记至 OPS-01 台账。作品试评保留 PILOT / PENDING。当前 NEXT 是跟踪 [OPS-01 §15](projects/OPS-01_B站运营发布.md) 的 72h 等节点。临时制片冲刺结束，下一重制作待周决策。各 CT 原状态、素材和 NEXT 保留。
+**本周不新开重制作。** 主交付为 CT-01《Last Camp》V4R 16:9 封面修正与发布前包件复核；低负担备选为 CT-05 SLEEP-POD V06 与已公开稿 BV1DMkHzvEtj 的版本/音轨映射。已公开的《竞赛组的日常》EP01 与 OrangeBench EP001 仅进入运营跟踪，不重复制作。
 
 ## 内容 / 视频
 
@@ -33,12 +33,13 @@
 |---|---|
 | ONEBIT-REVIEW（机械圣堂代码艺术实验） | 已公开发布；BV1H4Ctz6Ew8；官方pubdate核实为12/11 20:00（Asia/Shanghai）；发布版本待核，技术验收另记；UNASSIGNED，不并入CT-03或新增长期栏目。 |
 | GPT-FRIEREN-MV（葬送的GPT） | 已公开发布；BV1U1Cvz6Ehz；官方pubdate核实为12/9 19:48:39（Asia/Shanghai）；发布版本与最终验收仍待核；保持UNASSIGNED。 |
+| ROOM3-EP01（竞赛组的日常·三人间） | 已公开发布；BV13ByTziEhp；官方API pubdate为12/13 19:00（Asia/Shanghai），创作中心显示20:00的1小时冲突已保留；发布母版哈希、制作工时与正式Project ID仍UNSYNCED。 |
 | Backrooms 跨作品动态漫 | WAITING / NEEDS-HUMAN；旧 v06 和源工程保全。 |
 | 每日离线网页游戏 / 互动短篇 | 实验 / NEEDS-HUMAN；不提升为新长期栏目。 |
 
 ## 调度与证据边界
 
-- 当前唯一重制作已由用户指定为 GPT63-REVIEW；CT-01、CT-05、CT-06（赛前READY）为原有待续候选，保留项目状态，不并行开新重制作。运营采样、轻量技术迭代、审片、赛前准备仅在不挤占P0时继续。P0期间不以历史周计划或下一轮例行维护覆盖用户决定。
+- 12/14 周决策不新开重制作：先完成 CT-01《Last Camp》V4R 的封面/包件闭环；CT-05 仅做版本与音轨核对。ROOM3-EP01 与 OrangeBench EP001 已发布，只跟踪节点，不按旧计划重做。CT-02、CT-03、CT-06 保持原状态，恢复需新的用户决定和证据。
 - P0之前有据的周调度（保留为恢复依据，当前不占重制作位）：CT-01《Last Camp》16:9封面修订为主交付、CT-02 30–45秒节拍卡为低负担备选。12月4日状态板中的具体日期计划已过期，不重复当作本周新指令；新的用户决定见本页P0及OPS-01第14节；不自动恢复 WAITING。
 - CT-01 相对论 V4 的4K候选、1080p审片及双比例封面文件已归位；12/12主页截图显示相对论稿已公开，BVID已核为BV1WJk9z7E2f，发布母版/manifest映射未核验，视频内容与最终验收仍OPEN；不替换《Last Camp》既有主任务。
 - CT-05《记忆的重量》V6 的独立试验成果、限制及下一轮眼部改进见 PROJECT_HOME；另见 SLEEP-POD V06 文件存在的记录，勿从版本名推断正式配音或发布完成。
