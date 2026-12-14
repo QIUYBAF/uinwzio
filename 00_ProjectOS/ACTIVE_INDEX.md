@@ -14,7 +14,7 @@
 |---|---|---|---|
 | CT-01 | 她们仍在旅行 | ACTIVE；《少女终末露营》V3谱系稿已于12/2公开（BV1uokvzgESW）；V4R是后续候选，仍待修16:9封面/审片；相对论BV1WJk9z7E2f已于12/8 19:00公开，发布版本映射待核 | [入口](projects/CT-01_她们仍在旅行.md) |
 | CT-02 | 结束乐队×Minecraft | WAITING；备案候选「波奇的自动登场装置」30–45秒短篇；未激活 | [入口](projects/CT-02_结束乐队xMinecraft.md) |
-| CT-03 | 纯手绘 / 插画 | WAITING；12月7日暂停期限已过，未见恢复评审证据；代码插画实验独立 | [入口](projects/CT-03_纯手绘插画.md) |
+| CT-03 | 纯手绘 / 插画 | WAITING / UNSYNCED；12/13 Drive新增 `HALF-A-BEAT` 与 `MASUMI-WIND` 两个ACTIVE入口，但无对应恢复评审、发布或PROJECT_HOME证据；保全原件，不自动恢复 | [入口](projects/CT-03_纯手绘插画.md) |
 | CT-05 | AI拟人百合 | ACTIVE；SLEEP-POD V06 4K30双语文件存在；12/4《GPT分床位》公开稿疑似对应，BVID/manifest/音轨验收待核；MEMORY-WEIGHT 独立技术迭代不替代主交付 | [入口](projects/CT-05_AI拟人百合.md) |
 | CT-06 | 七智秘闻录 | ACTIVE / READY（赛前采访准备阶段；正式赛果未核） | [入口](projects/CT-06_七智秘闻录.md) |
 | IP-01 | 异象研究 | WAITING | [入口](projects/IP-01_异象研究.md) |
