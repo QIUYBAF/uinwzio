@@ -75,7 +75,7 @@
 - **轻小说工作态:** Library `CT-05__NO-REFUNDS-S01`；Drive `CT-05__WHITE-ELF-LN-V01__SOURCE__CURRENT__WRITING-PACK-V0.2.zip`
 - **GPT精灵娘工作态:** Drive `CT-05__GPT-ELF-GHOST__VIDEO__CURRENT` 与 `CT-05__GPT-ELF__MODEL__SOURCE`
 - **日更角色图真源:** Drive `03_原始素材/CT-05_AI娘插画与表情包_复用素材库`（Library大图副本不保留）
-- **运营台账:** Drive ID `1sj-g2T_yjGA7ErlBJb4VJN2tNhoHZflG`
+- **运营台账:** OPS-01 私有运营台账（经私有项目入口访问）
 
 ## 10. HANDOFF
 **DONE:** 本单集导读审片、净版、双比例封面和剪辑工程已出；Drive中V06 4K30双语文件已确认存在。OPS-01已登记 `BV1DMkHzvEtj` 公开稿并保留主页截图证据，当前作为SLEEP-POD候选映射，尚未完成manifest/音轨/发布版本核对。《unhappy》v03交付归位，v01/v02旧导出已清理；其他实验与未发布状态继续分开管理。  
