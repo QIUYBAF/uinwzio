@@ -1,6 +1,6 @@
 # ACTIVE INDEX — 跨项目状态板
 
-**UPDATED / CONTROL_PLANE_CHECKED:** 2026-12-18（Asia/Shanghai）
+**UPDATED / CONTROL_PLANE_CHECKED:** 2026-12-20（Asia/Shanghai）
 
 > 调度与跨项目定位入口；状态与唯一 NEXT 以各 PROJECT_HOME 为准。已知 ID 直达项目，未知 ID 先读 CODEX_ROUTER.md。本次是技术治理及资产归位，不是重新召开周决策会，不因存在新文件自动切换制作优先级、宣告验收或发布。
 
@@ -14,8 +14,8 @@
 |---|---|---|---|
 | CT-01 | 她们仍在旅行 | ACTIVE；《少女终末露营》V3谱系稿已于12/2公开（BV1uokvzgESW）；V4R是后续候选，仍待修16:9封面/审片；相对论BV1WJk9z7E2f已于12/8 19:00公开；SIGNPOST路标BV1f2UGzuEH5已于12/17 19:00公开，发布版本映射待核 | [入口](projects/CT-01_她们仍在旅行.md) |
 | CT-02 | 结束乐队×Minecraft | WAITING；备案候选「波奇的自动登场装置」30–45秒短篇；未激活 | [入口](projects/CT-02_结束乐队xMinecraft.md) |
-| CT-03 | 纯手绘 / 插画 | 手绘主线WAITING；HALF-A-BEAT代码壁纸实验BV1uKUwzoE4Y已于12/15 19:00公开，版本映射/验收待核；MASUMI-WIND具体版本待核，不自动恢复主线 | [入口](projects/CT-03_纯手绘插画.md) |
-| CT-05 | AI拟人百合 | ACTIVE；SLEEP-POD V06 4K30双语文件存在；12/4《GPT分床位》公开稿疑似对应，BVID/manifest/音轨验收待核；MEMORY-WEIGHT 独立技术迭代不替代主交付 | [入口](projects/CT-05_AI拟人百合.md) |
+| CT-03 | 纯手绘 / 插画 | 手绘主线WAITING；ARISU BV11jULz4EoM已于12/19 20:00公开，上传母版/验收待核；HALF-A-BEAT代码壁纸实验BV1uKUwzoE4Y已于12/15 19:00公开，版本映射/验收待核；MASUMI-WIND具体版本待核，不自动恢复主线 | [入口](projects/CT-03_纯手绘插画.md) |
+| CT-05 | AI拟人百合 | ACTIVE；ONE-LIGHT-YEAR BV15QUYz4E11已于12/18 20:30公开，V04母版映射待核；SLEEP-POD V06 4K30双语文件存在；12/4《GPT分床位》公开稿疑似对应，BVID/manifest/音轨验收待核；MEMORY-WEIGHT 独立技术迭代不替代主交付 | [入口](projects/CT-05_AI拟人百合.md) |
 | CT-06 | 七智秘闻录 | ACTIVE / READY（赛前采访准备阶段；正式赛果未核） | [入口](projects/CT-06_七智秘闻录.md) |
 | IP-01 | 异象研究 | WAITING | [入口](projects/IP-01_异象研究.md) |
 
@@ -43,7 +43,7 @@
 - P0之前有据的周调度（保留为恢复依据，当前不占重制作位）：CT-01《Last Camp》16:9封面修订为主交付、CT-02 30–45秒节拍卡为低负担备选。12月4日状态板中的具体日期计划已过期，不重复当作本周新指令；新的用户决定见本页P0及OPS-01第14节；不自动恢复 WAITING。
 - CT-01 相对论 V4 的4K候选、1080p审片及双比例封面文件已归位；12/12主页截图显示相对论稿已公开，BVID已核为BV1WJk9z7E2f，发布母版/manifest映射未核验，视频内容与最终验收仍OPEN；不替换《Last Camp》既有主任务。
 - CT-05《记忆的重量》V6 的独立试验成果、限制及下一轮眼部改进见 PROJECT_HOME；另见 SLEEP-POD V06 文件存在的记录，勿从版本名推断正式配音或发布完成。
-- OPS-01 12/18例行已归档核验，完整统计日截止12/17；BV1f2UGzuEH5已公开并关联CT-01/SIGNPOST，V05上传版本及验收仍待核。本轮无未采的到期节点；原独立任务12/18 19:00壁纸72h保持，新MC同刻24h已入队但单稿覆盖未确认。见OPS-01第20节；每两天13:00例行及原制作NEXT不变。
+- OPS-01 12/20例行已归档，完整日截止12/19；两条新增公开稿ARISU与ONE-LIGHT-YEAR分别校准CT-03/CT-05 HOME，母版/验收待核。原独立节点12/20 19:00已覆盖ROOM3 7d与MC 72h；新有栖20:00 24h待同任务滚动预约。见OPS-01第21节；每两天13:00例行及制作NEXT保持。
 - OPS-01 12/12下一期选题研究将CT-01「MOSS把人类文明存进黑洞，真的靠谱吗？」列为第一候选；仅研究建议，不改变CT-01内部《Last Camp》V4R封面修订这一唯一NEXT；现按用户P0决定暂缓该制片。
 - 12/12 01:36选题续记：CT-01黑洞题目升级为约4–5分钟深度版（面积熵、霍金辐射、信息悖论/Page曲线）；CT-02登记30–45秒《波奇的自动登场装置》备案，仍WAITING，不改变原项目内部NEXT；当前全局制片NEXT为GPT63-REVIEW。
 - 12月10日新增 `procedural-ink-art` Skill，已接入 Runtime Dispatcher 按需调用；技能规程不等于已实现统一绘图引擎。
