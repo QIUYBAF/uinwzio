@@ -1,7 +1,7 @@
 # CT-05 AI拟人百合 — PROJECT_HOME
 
 **STATUS:** ACTIVE（SLEEP-POD V06 4K30双语文件已存在；12/4公开稿《GPT分床位》疑似对应，需核对BVID/源manifest/音轨后再判定交付）  
-**UPDATED:** 2026-12-14
+**UPDATED:** 2026-12-20
 
 ## 1. 一句话目标
 用观众已能识别的AI模型拟人角色讲短而清楚的百合关系喜剧/轻剧情，让关系钩子、角色反差与有限动画成为可持续产品。
@@ -97,3 +97,10 @@
 - GRACE-LET-ME-GO V03 / V03B 候选、共创音频与参考视频已归入私有 Drive `01_进行中/CT-05_AI拟人百合_ACTIVE/CT-05__GRACE-LET-ME-GO__PROJECT__CURRENT__V03`；状态为 **实验中 / 候选待审 / 未发布**。本轮未做完整主观验收，也未发现 BV 或其他平台发布证据。
 
 以上支线不覆盖 SLEEP-POD 的既有唯一 NEXT，也不从文件名推断效果提升。
+
+
+## 13. 2026-12-20 ONE-LIGHT-YEAR公开证据登记
+
+[《我向一光年外的她表白，三秒后收到了回复》BV15QUYz4E11](https://www.bilibili.com/video/BV15QUYz4E11/)已于2026-12-18 20:30（Asia/Shanghai）公开，244秒。官方pubdate `1797597000`、owner.mid `504297882`与稿件管理一致；分析页21:30冲突保留。公开简介《一光年，三秒》与ONE-LIGHT-YEAR V04交付目录的投稿文案一致，归入CT-05独立科幻番外。
+
+V04目录可见1080p30英语正片、30秒预告及双比例封面；仅核目录和投稿文案，未下载或重新审片，实际上传母版哈希与完整验收待核，不从公开推定授权通过。发布登记、24h迟采累计及未来72h/7d/30d进入OPS-01原台账；manifest/SYNC_BACK未在该交付入口定位，待版本交接补链。SLEEP-POD既有唯一NEXT与MEMORY-WEIGHT独立实验不变，不新开制作。
