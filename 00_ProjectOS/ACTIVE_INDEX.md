@@ -1,12 +1,12 @@
 # ACTIVE INDEX — 跨项目状态板
 
-**UPDATED / CONTROL_PLANE_CHECKED:** 2026-12-20（Asia/Shanghai）
+**UPDATED / CONTROL_PLANE_CHECKED:** 2026-12-21（Asia/Shanghai）
 
 > 调度与跨项目定位入口；状态与唯一 NEXT 以各 PROJECT_HOME 为准。已知 ID 直达项目，未知 ID 先读 CODEX_ROUTER.md。本次是技术治理及资产归位，不是重新召开周决策会，不因存在新文件自动切换制作优先级、宣告验收或发布。
 
 ## 当前唯一重制作 / P0
 
-**本周不新开重制作。** 主交付为 CT-01《Last Camp》V4R 16:9 封面修正与发布前包件复核；低负担备选为 CT-05 SLEEP-POD V06 与已公开稿 BV1DMkHzvEtj 的版本/音轨映射。已公开的《竞赛组的日常》EP01 与 OrangeBench EP001 仅进入运营跟踪，不重复制作。
+**本周不新开第二个重制作。** 主交付为 CT-05《今天我先牵》V01.1 的主创审片、人物/字幕/音画/导出终检与发布包；低负担备选为 CT-01《Last Camp》V4R 的16:9封面修正与发布前包件复核，仅在CT-05闭环后启动。两项均不自动发布。
 
 ## 内容 / 视频
 
@@ -15,7 +15,7 @@
 | CT-01 | 她们仍在旅行 | ACTIVE；《少女终末露营》V3谱系稿已于12/2公开（BV1uokvzgESW）；V4R是后续候选，仍待修16:9封面/审片；相对论BV1WJk9z7E2f已于12/8 19:00公开；SIGNPOST路标BV1f2UGzuEH5已于12/17 19:00公开，发布版本映射待核 | [入口](projects/CT-01_她们仍在旅行.md) |
 | CT-02 | 结束乐队×Minecraft | WAITING；备案候选「波奇的自动登场装置」30–45秒短篇；未激活 | [入口](projects/CT-02_结束乐队xMinecraft.md) |
 | CT-03 | 纯手绘 / 插画 | 手绘主线WAITING；ARISU BV11jULz4EoM已于12/19 20:00公开，上传母版/验收待核；HALF-A-BEAT代码壁纸实验BV1uKUwzoE4Y已于12/15 19:00公开，版本映射/验收待核；MASUMI-WIND具体版本待核，不自动恢复主线 | [入口](projects/CT-03_纯手绘插画.md) |
-| CT-05 | AI拟人百合 | ACTIVE；ONE-LIGHT-YEAR BV15QUYz4E11已于12/18 20:30公开，V04母版映射待核；SLEEP-POD V06 4K30双语文件存在；12/4《GPT分床位》公开稿疑似对应，BVID/manifest/音轨验收待核；MEMORY-WEIGHT 独立技术迭代不替代主交付 | [入口](projects/CT-05_AI拟人百合.md) |
+| CT-05 | AI拟人百合 | ACTIVE；《今天我先牵》V01.1已有1080p30双语审片、字幕与双比例封面，待主创验收和发布包终检；《如果可以》V03仅限私下审片，公开发行授权未取得；ONE-LIGHT-YEAR BV15QUYz4E11已于12/18 20:30公开并转交付，上传母版哈希仍UNSYNCED；SLEEP-POD映射保持OPEN但不占本周唯一NEXT | [入口](projects/CT-05_AI拟人百合.md) |
 | CT-06 | 七智秘闻录 | ACTIVE / READY（赛前采访准备阶段；正式赛果未核） | [入口](projects/CT-06_七智秘闻录.md) |
 | IP-01 | 异象研究 | WAITING | [入口](projects/IP-01_异象研究.md) |
 
@@ -39,7 +39,7 @@
 
 ## 调度与证据边界
 
-- 12/14 周决策不新开重制作：先完成 CT-01《Last Camp》V4R 的封面/包件闭环；CT-05 仅做版本与音轨核对。ROOM3-EP01 与 OrangeBench EP001 已发布，只跟踪节点，不按旧计划重做。CT-02、CT-03、CT-06 保持原状态，恢复需新的用户决定和证据。
+- 12/21 周决策只开一个主交付：先完成 CT-05《今天我先牵》V01.1 主创验收与发布包；CT-01《Last Camp》仅作低负担备选。CT-02、CT-03手绘主线、CT-06保持原状态，不从旧计划自动恢复；《如果可以》在公开授权前不得发布。
 - P0之前有据的周调度（保留为恢复依据，当前不占重制作位）：CT-01《Last Camp》16:9封面修订为主交付、CT-02 30–45秒节拍卡为低负担备选。12月4日状态板中的具体日期计划已过期，不重复当作本周新指令；新的用户决定见本页P0及OPS-01第14节；不自动恢复 WAITING。
 - CT-01 相对论 V4 的4K候选、1080p审片及双比例封面文件已归位；12/12主页截图显示相对论稿已公开，BVID已核为BV1WJk9z7E2f，发布母版/manifest映射未核验，视频内容与最终验收仍OPEN；不替换《Last Camp》既有主任务。
 - CT-05《记忆的重量》V6 的独立试验成果、限制及下一轮眼部改进见 PROJECT_HOME；另见 SLEEP-POD V06 文件存在的记录，勿从版本名推断正式配音或发布完成。
