@@ -1,0 +1,7 @@
+local/
+__pycache__/
+*.log
+*.sqlite*
+.env*
+*.local.*
+*.bak
