@@ -1,10 +1,10 @@
 ---
 name: creative-pipeline
 description: Creative Pipeline Protocol for Chat, local Work, Codex and independent dots. Use for creative briefs, technical translation, execution routing, cross-agent handoff and recovery when a production environment or quota is unavailable. Preserve creative intent and ProjectOS canonical state.
-version: 1.0.2
-updated: 2026-12-21
+version: 1.0.3
+updated: 2026-12-22
 ---
-# Creative Pipeline Protocol · 1.0.2
+# Creative Pipeline Protocol · 1.0.3
 创意生产协议：创意 → 技术转译 → 执行 → 审片 → 经验回流。
 
 ## 1. 适用范围与优先级
@@ -18,7 +18,7 @@ updated: 2026-12-21
 | 本地 Work | 技术导演 / Creative Compiler：查实际本机环境、项目、素材与 Skill，转译创意成可直接执行的工程指令 | EXECUTION_BRIEF |
 | Codex | 主执行节点：编程、素材处理、动画、剪辑、渲染、自检与交付 | 可运行工程、作品、验收证据与 SYNC_BACK |
 | 独立 dot（Grace） | 长期管理、运营、维护、云端并行生产；Codex 不可用时的备用执行者，可在能力已核实且确有必要时协调子代理 | 实际成果、恢复点、SYNC_BACK |
-| Google Agent（Gemini） | 依[Google Agent 协作流程](../../workflows/GOOGLE_AGENT.md)执行 Drive 增量检查和投稿包初检。后续可按单委托独立审片 | 同版检查依据、差异、唯一下一步 |
+| Google Agent（Gemini） | 依[Google Agent 协作流程](../../workflows/GOOGLE_AGENT.md)自主巡检、分析与独立审片，维护授权项目的私有索引、质检记录和草稿 | 版本、覆盖范围、时间码或数据依据、唯一下一步 |
 | Chat Pro | 可用时承担独立高难度任务，或在简并流程中兼任技术转译与执行 | 可验证成果或明确阻塞 |
 默认复杂作品：用户 + Chat → 本地 Work → Codex → 用户 + Chat 审片。Grace 可并行处理独立、互不冲突的素材准备、核查、网站及归档，亦可接棒执行，不只是监工。技术方案可替换，已确认的创意不得因实现便利而擅自改变。
 
@@ -71,6 +71,7 @@ updated: 2026-12-21
 - 需要说明混叠时，同一可复现规则纹样对照「直接近邻缩小」与「低通再缩小」。抽查字幕避让、成片边界和实测音轨；完整解码不等于全片视觉审阅或真人听审。只同步公共技术经验，私有原图、录音、审片入口和评委数据不进公开仓。
 
 ## CHANGES
+- 2026-12-22 v1.0.3：Gemini 可自主跟进项目变化和审片，复用现有触发，保留原有技术验收及发布关口。
 - 2026-12-21 v1.0.2：加入 Gemini 的投稿包初检交接，防止重复读包，保留主创终审和技术验收。
 - 2026-12-21 v1.0.1：在频道正片交接中明确互动落点和片尾充电致谢，其他项目沿用原要求。
 - 2026-12-10 v1.0：根据用户确认的 Chat → 本地 Work → Codex 主链路、Grace 独立备用执行与并行长期工作，以及 Chat Pro 简并路径，建立可跨端恢复的协作协议。与现行 Runtime Dispatcher/执行合同/三端规则兼容。
