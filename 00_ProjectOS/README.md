@@ -1,6 +1,6 @@
 # Project OS v1.4 — 统一工作制度
 
-**UPDATED:** 2026-12-15
+**UPDATED:** 2026-12-21
 
 > 目标：让 ChatGPT / Codex / 本地 / Google Drive / Library / GitHub / B站之间只传递最小必要信息，同时优化执行效率、AI额度、状态同步、关键素材保全及本地网络流量。素材安全、授权、隐私及已确认的交付质量是硬约束；不以节省资源为由丢弃唯一资产或降低交付标准。
 
@@ -28,6 +28,8 @@
 Drive 的 `04_主创素材/` 是跨项目独立的原件保全区，不参与 ACTIVE 制作排程。主创明确指定的原创小说、诗文、角色与世界观设定、手绘、摄影等重要创作原件，分配稳定的 `CREATOR-NN` 藏品编号；原件与 AI 衍生稿严格区分。保护、命名、隐私与维护规则见 [STORAGE_AND_RETENTION.md §2.2](STORAGE_AND_RETENTION.md)。公开 GitHub 仅存通用制度，私有素材与索引归 Drive。
 
 ## 2. 记忆边界：默认不共享
+
+[Google Agent 协作流程](workflows/GOOGLE_AGENT.md)规定 Gemini 的 Drive 增量巡检、投稿包初检和私有交接方式。仅在相关任务中读取。试行不改变现有排程。
 
 ChatGPT 云端项目/个人上下文与 Codex 的项目线程、repo 和本地会话默认视为**不同记忆域**。制度上禁止假设“另一个端已经知道我们聊过什么”。
 

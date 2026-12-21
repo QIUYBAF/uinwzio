@@ -36,6 +36,8 @@
 
 **CHANGES · 2026-12-21**　[Grace QQ 有限测试](../tools/ops01_grace/README.md)归入 OPS-01 轻量维护，不占制作位。只用原授权群，手动唤起、本人定向文字测试。旧输入不回放，真实收发以单独的发送回执验收。模型限 GPT-6.3 Astra 的 low / medium。云端仅更新[可公开资料卡](../tools/ops01_grace/channel.json)，私有汇总和短交接按第 9 节分工，闲聊不做个人分析。
 
+**CHANGES · 2026-12-21**　[Google Agent 协作流程](../workflows/GOOGLE_AGENT.md)纳入运营维护。Gemini 首周负责 Drive 增量和投稿包初检。按需复用私有交接页的同版结果，未验证项由原负责人补齐。实际启动以首条检查记录或会话回执为准，既有 B 站采集、排期与审批不变。
+
 ## 6. 数据基线
 - 12/12 已登记快照、原图、时间冲突、BVID 映射与版本边界见[证据记录](<https://github.com/QIUYBAF/uinwzio/blob/9e6a572991270813dac4be2e64ef062127d42a25/00_ProjectOS/projects/OPS-01_B站运营发布.md?plain=1#L37-L45>)。千粉目标已达。按平台截止和实际片龄对齐，不能把多日差值当日增，也不能用累计数补历史。
 - 12/12 已合并三条临时键。BV1WJk9z7E2f、BV1U1Cvz6Ehz、BV1H4Ctz6Ew8 的发布版本待核。BV1DMkHzvEtj 归属待核。BV1uokvzgESW 对应 CT-01 V3，V4R 仍为后续候选。

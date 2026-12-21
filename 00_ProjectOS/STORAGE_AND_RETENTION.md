@@ -1,6 +1,6 @@
 # Storage & Retention — 跨平台储存与主动断舍离规则
 
-**UPDATED:** 2026-12-15
+**UPDATED:** 2026-12-21
 
 **VERSION:** ProjectOS v1.3  
 **SCOPE:** ChatGPT Library / Google Drive / GitHub / Codex 本地
@@ -196,6 +196,8 @@ python3 00_ProjectOS/tools/check_delivery.py --master "master.mp4" --size 3840x2
 
 不新增独立周日全检或重复的每日维护任务；修改本文不代表自动化已被创建或调整。
 
+涉及已交接的 Drive 目录时，先按[Google Agent 协作流程](workflows/GOOGLE_AGENT.md)复用同版初检，只补查变化与未覆盖项。其他端保留归档和删除前的独立引用核验。没有交接记录时照常执行。
+
 每次增量清理：
 1. 检查最近 7 天新增/修改内容；
 2. 检查新文件是否符合 canonical filename；
@@ -222,6 +224,9 @@ python3 00_ProjectOS/tools/check_delivery.py --master "master.mp4" --size 3840x2
 - Frozen Legacy 完成依赖审计后可主动删除或收敛，不因“历史”身份永久保留。
 
 ## 10. 规则变更记录
+
+### 2026-12-21 — 复用 Drive 初检
+按用户分工在原有维护中复用同版检查，减少两端重复读包。没有改变文件归属、清理授权或定时任务。
 
 ### 2026-12-09 — 三端职责与常设技术沉淀
 `WHAT`：Drive=素材与作品库；GitHub=工具/Skill 库和控制面；Library=AI 工作台（当前轻量素材、审片与交接）。按用途而非仅按大小判断，禁止三端镜像。

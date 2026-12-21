@@ -1,6 +1,6 @@
 # Agent Execution Contract — ProjectOS v1.4
 
-**UPDATED:** 2026-12-14  
+**UPDATED:** 2026-12-21  
 **SCOPE:** ChatGPT / Codex / Work / dots / scheduled agents operating on ProjectOS projects  
 **ROLE:** 任务自主性、重复确认与授权边界的规则真源；不是平台权限配置，也不替代外部服务审批。
 
@@ -58,6 +58,8 @@
 旧项目无需为了格式而批量重写；原有明确限制继续生效。权限变更属于项目决策，应记录 `CHANGES`，不可由 Agent 因便利自行扩大。
 
 ## 5. 跨 Agent / 定时任务传播
+
+Google Agent（Gemini）按[Google Agent 协作流程](workflows/GOOGLE_AGENT.md)承接限定任务。第 3.1 节的其他执行端权限不自动转授。交接记录只在版本与覆盖范围匹配时复用，原有验收与审批仍有效。
 
 跨 ChatGPT、dots、Codex 的任务至少带 `PROJECT_ID + DELTA + TASK + ACCEPTANCE`。当涉及 C/D 类外部动作时，额外传递一句 `AUTH_SCOPE`（已授权的平台、对象、动作及待审批关口），否则只读项目 `ACTION_SCOPE`；不要传整段聊天史。
 
