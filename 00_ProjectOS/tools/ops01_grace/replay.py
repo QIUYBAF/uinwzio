@@ -14,10 +14,11 @@ sys.path[:0] = map(str,(HERE,ROOT,ROOT.parent/"Tulpa"))
 from gate import Gate, EFFORT, route, accepted_reply
 from ledger import Ledger, limits_at, read
 from model_host import start_params, public_card, verify_thread
-from resident import eligible_batch, Resident
+from resident import eligible_batch, community_ready, Resident
 from tulpa_link import TextChat, MCPAccess, MCPActions
 from policy import SingleInstance
 from account_policy import authorize
+from community import CommunityGate, community_profile, local_reply, OPENINGS
 from chatlocal.message_sender import SendUncertain
 
 BOT, GROUP, OWNER = "7001","7002","7003"
@@ -154,6 +155,97 @@ async def exercise(folder):
     host.chat.close()
 
 
+async def community_check(folder):
+    FakeSend.count=0
+    FakeSend.uncertain=False
+    host=Resident.__new__(Resident)
+    host.limits,host.local=LIMITS,folder
+    host.chat=OfflineChat(folder)
+    host.ledger=l=Ledger(folder,LIMITS)
+    host.gate=g=CommunityGate(BOT,GROUP,LIMITS,l.key,NOW-4,l)
+    host.community=True
+    host.model=FakeModel()
+    host.cancel=threading.Event()
+    host.ready,host.connection,host.reason=True,"connected",""
+    host.queue,host.current,host.drop_generation=[],[],False
+    host.lock,host.test_calls,host.refresh=threading.RLock(),0,0
+    host.snapshot=lambda phase: None
+    host.notify=lambda:None
+    host.recent_sends=[]
+    host.ingest(sample(1,""))
+    host.ingest(sample(1,""))
+    host.ingest(sample(2,"",user_id="7044"))
+    host.ingest(sample(3,"",user_id=BOT))
+    host.ingest(sample(4,"",message_type="private"))
+    assert len(host.queue)==2 and g.counts["duplicate_event"]==1
+    from dataclasses import replace
+    a,b=host.queue
+    assert community_ready([replace(a,arrived=NOW-8),replace(b,arrived=NOW)],NOW,2.2,7,0,2)
+    assert not community_ready([replace(a,arrived=NOW-8),replace(a,arrived=NOW)],NOW,2.2,7,0,2)
+    for row in host.chat.live_rows():
+        row["received_at"]-=3
+    for _ in range(2):
+        await host.respond()
+    assert not host.reason and l.day["receipt_ok"]==2 and not l.day["turn_requests"],host.reason
+    host.ingest(sample(5,"橙酱说只用五分钟剪辑",False,8001))
+    host.ingest(sample(6,"那你信吗",False))
+    host.ingest(sample(7,"午饭吃什么",False,user_id="7055"))
+    assert len(host.queue)==2
+    for row in host.chat.live_rows():
+        row["received_at"]-=3
+    await host.respond()
+    assert l.day["receipt_ok"]==3 and l.day["turn_requests"]==1 and l.day["merged"]==1
+    restored=CommunityGate(BOT,GROUP,LIMITS,l.key,NOW-4,Ledger(folder,LIMITS))
+    assert not restored.replies and not restored.context
+    assert restored.inspect(sample(77,"那换成游戏呢",False,8001),time.time()).kind=="quote"
+    assert not restored.inspect(sample(78,"这句呢",False,8100),time.time())
+    assert not restored.ledger.own_reply(BOT,GROUP,8001,time.time()+86401)
+    assert not restored.ledger.own_reply(BOT,"other",8001,time.time())
+    host.ingest(sample(8,"Grace 在吗",False,user_id="7066"))
+    assert len(host.queue)==1 and host.queue[0].kind=="ping"
+    host.ingest(sample(9,"别回复我",True,user_id="7066"))
+    assert not host.queue and not host.reason and not host.chat.live_rows()
+    host.ingest(sample(10,"先撤回这条",user_id="7067"))
+    host.ingest(sample(11,"在吗",user_id="7068"))
+    host.ingest(dict(post_type="notice",notice_type="group_recall",message_id=10,self_id=BOT,group_id=GROUP))
+    assert not host.reason and [i.uid for i in host.queue]==["7068"] and len(host.chat.live_rows())==1
+    host.ingest(sample(12,"别回我",user_id="7068"))
+    assert not host.queue and not host.chat.live_rows()
+    g.expire(time.time()+LIMITS["follow_seconds"]+1)
+    assert not g.dialogues and not g.context
+    noon=NOW-NOW%86400+4*3600
+    l.day["last_answer_at"]=0
+    warm=CommunityGate(BOT,GROUP,LIMITS,l.key,noon-2,l)
+    first=sample(81,"这段游戏直播挺有趣",False,time=noon)
+    second=sample(82,"战地直播剪辑真快",False,time=noon+3,user_id="7010")
+    assert warm.inspect(first,noon) is None
+    assert warm.inspect(sample(84,"喜欢这场游戏",False,time=noon+2),noon+2) is None
+    topic=warm.inspect(second,noon+3)
+    assert topic and topic.kind=="topic"
+    l.accept(topic,"")
+    assert not warm.inspect(sample(83,"战地游戏剪辑",False,time=noon+5),noon+5)
+    warm.confirm([topic],8011,"开场")
+    l.persist()
+    cold=CommunityGate(BOT,GROUP,LIMITS,l.key,noon+6,Ledger(folder,LIMITS))
+    assert cold.opener_wait
+    assert not cold.inspect(sample(85,"战地游戏好玩吗",False,time=noon+3600),noon+3600)
+    with tempfile.TemporaryDirectory(dir=folder) as tmp:
+        fresh=Ledger(Path(tmp),LIMITS)
+        prompt=sample(86,"群里好安静",False,time=noon)
+        assert not CommunityGate(BOT,GROUP,LIMITS,l.key,noon-2,fresh,False).inspect(prompt,noon)
+        invite=CommunityGate(BOT,GROUP,LIMITS,l.key,noon-2,fresh)
+        response=invite.inspect(prompt,noon)
+        assert response.kind=="topic" and local_reply([response]) in OPENINGS
+        assert not fresh.day["turn_requests"]
+    assert not community_profile({},"verified")
+    try:
+        community_profile({"authorized_binding":"verified","mode":"other"},"verified")
+        raise AssertionError("scope")
+    except PermissionError:
+        pass
+    host.chat.close()
+
+
 def main():
     assert __debug__
     assert route("接梗")=="Light" and route("深度分析")=="Middle"
@@ -180,6 +272,9 @@ def main():
         lock.close()
     with tempfile.TemporaryDirectory(dir=HERE/"local") as tmp:
         asyncio.run(exercise(Path(tmp)))
+    with tempfile.TemporaryDirectory(dir=HERE/"local") as tmp:
+        asyncio.run(community_check(Path(tmp)))
+        print("COMMUNITY PASS | two speakers / plain @ / quoted continuation / opt-out / opener cooldown / invitation / recall / burst")
     with tempfile.TemporaryDirectory(dir=HERE/"local") as tmp:
         l=Ledger(Path(tmp),{**LIMITS,"calls_per_day":1})
         path=Path(tmp)/"fixture.json"

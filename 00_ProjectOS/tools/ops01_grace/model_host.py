@@ -133,9 +133,16 @@ class Model:
 
     async def reply(self, level, batch, gate, reserve, record, cancel, timeout):
         tid = await self.thread(level)
-        refs = list(dict.fromkeys(gate.replies[i.quote] for i in batch if i.quote))
-        payload = json.dumps({"上文":gate.context[-4:], "引用":refs[:2],
-                              "本轮": [x.text for x in batch if x.text][:6]},ensure_ascii=False)
+        refs = list(dict.fromkeys(gate.replies[i.quote] for i in batch if i.quote in gate.replies))
+        reason = "自然回复当前这位群友，单独称呼也接一下。"
+        if all(x.kind in ("topic","join") for x in batch):
+            reason = ("从眼前话题里找一个轻松、有意思的切口，顺势抛一个具体话题，别像主持人或问卷。"
+                      if batch[0].kind=="topic" else "有值得补充的一句话再自然加入，别替别人作答。")
+            reason += " 不合适就只输出 SILENCE。"
+        if any(i.quote and i.quote not in gate.replies for i in batch):
+            reason += " 对方引用了你之前的回复，原文已清除。只根据新消息回答，不猜原文。"
+        payload = json.dumps({"本地任务":reason,"上文":gate.context[-4:], "引用":refs[:2],
+                              "本轮": [x.text for x in batch if x.text][:8]},ensure_ascii=False)
         if cancel() or not reserve(level,len(payload.encode("utf-8"))):
             return ""
         effort = EFFORT[level]

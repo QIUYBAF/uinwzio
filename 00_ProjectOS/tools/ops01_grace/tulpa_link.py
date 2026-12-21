@@ -255,7 +255,7 @@ class TextChat(MCPChat):
         batch = self.turns.batch(row,focus)
         key = "test-"+items[0].key
         p = self._tool(grant,"plan_chat_reply",dict(session_id=sid,batch_id=batch["id"],
-            idempotency_key=key,action="reply",intent="回应当前自愿的文字测试",
+            idempotency_key=key,action="reply",intent="回应当前已授权群的实时文字话题",
             expressions=["text"],target_event_id=focus[-1]["id"]),cancel)
         if p.get("state")!="READY":
             return "REJECTED",None

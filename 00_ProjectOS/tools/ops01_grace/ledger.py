@@ -7,7 +7,7 @@ from pathlib import Path
 import secrets
 import time
 
-from gate import EFFORT, MODEL, LABELS, TOPICS
+from gate import EFFORT, LABELS, TOPICS, digest
 
 
 def save(path, data):
@@ -33,6 +33,8 @@ def read(path,default=None):
 def limits_at(folder):
     cfg = read(folder/"limits.json")
     bounds = {"calls_per_day":(0,100),"middle_per_day":(0,20),"tokens_per_day":(0,250000),
+        "joins_per_day":(0,12),"openers_per_day":(0,4),"join_cooldown_seconds":(90,3600),
+        "messages_per_day":(1,100),
         "calls_per_test":(1,12),"test_seconds":(60,1200),"follow_seconds":(5,180),
         "merge_seconds":(.5,6),"max_collect_seconds":(2,15),"turn_timeout_seconds":(10,100)}
     if set(cfg)!=set(bounds):
@@ -90,11 +92,22 @@ class Ledger:
     def seen(self,key):
         return key in self.state["seen"]
 
+    def remember_reply(self,bot,group,mid,at):
+        # Retain only keyed matches to our own confirmed bubbles, never quoted text.
+        refs=self.state.setdefault("confirmed_refs",{})
+        refs[digest(self.key,"own",bot,group,mid)]=int(at)
+        self.state["confirmed_refs"]={k:v for k,v in list(refs.items())[-32:] if at-v<=86400}
+
+    def own_reply(self,bot,group,mid,now):
+        stamp=self.state.get("confirmed_refs",{}).get(digest(self.key,"own",bot,group,mid))
+        return stamp is not None and 0<=now-stamp<=86400
+
     def accept(self,item,pinned):
         self.roll()
         if self.seen(item.key):
             raise RuntimeError("duplicate")
-        self.state["pinned"] = pinned
+        if pinned:
+            self.state["pinned"] = pinned
         self.state["seen"][item.key]=item.arrived
         self.day["accepted"]+=1
         kinds = self.day["kinds"]
@@ -168,7 +181,7 @@ class Ledger:
         def section(labels,minimum=1):
             return [{"category":k,"count":v} for k,v in sorted(fb.items())
                     if k.split("/")[0] in labels and v>=minimum]
-        return dict(project="OPS-01",date=d["date"],sample="仅橙酱自愿文字测试，不代表群体",
+        return dict(project="OPS-01",date=d["date"],sample="仅本群有明确意愿的反馈，不代表群体",
                     topics="未对闲聊采样",feedback=section(("好评","批评","建议","问题")),
                     repeated=section(("问题","建议"),2),ideas=section(("选题",)),
                     management=section(("管理",)),daily=d,review=self.state["review"] or None,

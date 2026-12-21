@@ -1,4 +1,4 @@
-"""Manual OPS-01 controls. No registration, general chat, cron, or system-wide settings."""
+"""Manual OPS-01 controls. No registration, cron, or system-wide settings."""
 import argparse
 import asyncio
 import json
@@ -36,7 +36,7 @@ def status(show_code=False):
 
 
 def panel():
-    states={"armed":"静默等候你的真实 @","testing":"限时测试中","processing":"处理测试消息中",
+    states={"armed":"静默等候你的真实 @","testing":"限时测试中","processing":"正在处理消息","listening":"原群正常互动中",
             "paused":"已暂停","stopped":"已停止","starting":"启动中","connecting":"连接中",
             "error":"已停，需检查"}
     while True:
@@ -44,9 +44,15 @@ def panel():
         d=v.get("day",{})
         live=active()
         label=states.get(v.get("status"),"未启动")
-        if not live and v.get("status") in ("armed","testing","processing","connecting","starting"):
+        if not live and v.get("status") in ("armed","testing","processing","connecting","starting","listening"):
             label="进程已退出"
-        print("\nGrace QQ 群测   "+label+"  "+v.get("reason",""))
+        print("\nGrace QQ 群聊   "+label+"  "+v.get("reason",""))
+        if v.get("mode")=="community":
+            stats=v.get("diagnostics",{})
+            print("群聊模式，不需要口令。本次群事件 {}，真实 @ {}，入选 {}。".format(
+                stats.get("group_events",0),stats.get("real_mentions",0),stats.get("eligible",0)))
+            if v.get("model_hold"):
+                print("模型已暂停，原因 "+v["model_hold"])
         print("今日调用 {} 次，成功回执 {} 条，待核 {} 条。".format(
               d.get("turn_requests",0),d.get("receipt_ok",0),d.get("unknown",0)))
         if live and v.get("status")=="armed" and (LOCAL/"challenge.txt").exists():
@@ -93,7 +99,7 @@ def serve():
                     "external_connection_changed","history_sync","nonlocal_endpoint","onebot_endpoint",
                     "snow_admin","need_qq_login","account_changed","qq_identity","http_identity","live_group",
                     "grant_expired","scope_changed","limits_fields","limits_range","limits_type","limits_merge",
-                    "public_card_fields","public_card_list","public_card_text"}
+                    "public_card_fields","public_card_list","public_card_text","group_authorization"}
                 save(LOCAL/"status.json",dict(status="error",at=time.time(),pid=os.getpid(),
                     reason=str(exc) if str(exc) in reasons else type(exc).__name__,
                     location=[f"{Path(f.filename).name}:{f.lineno}" for f in
@@ -126,7 +132,7 @@ def start():
     while time.monotonic()<until:
         data=read(LOCAL/"status.json",{})
         if child.poll() is not None or (data.get("pid")==child.pid and
-            data.get("status") in ("armed","testing","paused","error")):
+            data.get("status") in ("armed","testing","paused","error","listening")):
             break
         time.sleep(.4)
     status(True)
@@ -148,7 +154,7 @@ def stop(verb):
     if active():
         print("已请求暂停，正在收尾，请用 status 核实。")
     else:
-        print("已停止本轮测试。旧版保持原状态。重启需要新的群内测试指令。")
+        print("已停止本地互动。旧版保持原状态。恢复后只看新消息。")
 
 
 def main():
@@ -179,7 +185,7 @@ def main():
     elif arg=="summary":
         data=read(LOCAL/"ledger.json")
         if not data:
-            print("尚无本地测试记录。")
+            print("尚无本地运行记录。")
             return 1
         report=Ledger.__new__(Ledger)
         report.state=data
@@ -192,7 +198,7 @@ def main():
         from sync_card import update
         update(HERE)
         if active():
-            print("运行中的测试继续使用原快照，新卡下次启动时生效。")
+            print("运行中的群聊继续使用原快照，新卡下次启动时生效。")
     return 0
 
 

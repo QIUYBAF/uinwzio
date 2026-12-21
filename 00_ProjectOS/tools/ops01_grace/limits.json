@@ -1,10 +1,14 @@
 {
-  "calls_per_day": 8,
+  "calls_per_day": 12,
   "middle_per_day": 2,
   "tokens_per_day": 30000,
   "calls_per_test": 6,
   "test_seconds": 480,
-  "follow_seconds": 75,
+  "follow_seconds": 180,
+  "joins_per_day": 3,
+  "openers_per_day": 1,
+  "join_cooldown_seconds": 2700,
+  "messages_per_day": 40,
   "merge_seconds": 2.2,
   "max_collect_seconds": 7,
   "turn_timeout_seconds": 60
