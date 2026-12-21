@@ -17,6 +17,7 @@ from model_host import start_params, public_card, verify_thread
 from resident import eligible_batch, Resident
 from tulpa_link import TextChat, MCPAccess, MCPActions
 from policy import SingleInstance
+from account_policy import authorize
 from chatlocal.message_sender import SendUncertain
 
 BOT, GROUP, OWNER = "7001","7002","7003"
@@ -181,6 +182,21 @@ def main():
         asyncio.run(exercise(Path(tmp)))
     with tempfile.TemporaryDirectory(dir=HERE/"local") as tmp:
         l=Ledger(Path(tmp),{**LIMITS,"calls_per_day":1})
+        path=Path(tmp)/"fixture.json"
+        path.write_text(json.dumps({"account":BOT}),"utf8")
+        grant=dict(scope="original_profile_only",autonomous=True,actions=["status","bio","avatar","post"])
+        controls=dict(enabled=True,post_visibility="friends",owner_grant=grant)
+        cfg=dict(group_config=str(path),grace_account=controls)
+        assert authorize(cfg,"bio","editorial-test",BOT,BOT)
+        for kind,live,visibility,auto in (("post",BOT,"public",True),("bio",OWNER,"friends",True),
+                ("dm",BOT,"friends",True),("avatar",BOT,"friends",False)):
+            grant["autonomous"]=auto
+            controls["post_visibility"]=visibility
+            try:
+                authorize(cfg,kind,"editorial-test",BOT,live)
+                raise AssertionError("wrong account or scope")
+            except PermissionError:
+                pass
         assert l.reserve("Light",2)
         l.record(dict(model="fixture",level="Light",effort="low",status="completed",
                       usage=dict(totalTokens=1),model_seconds=.1))
