@@ -1,10 +1,10 @@
 ---
 name: creative-pipeline
 description: Creative Pipeline Protocol for Chat, local Work, Codex and independent dots. Use for creative briefs, technical translation, execution routing, cross-agent handoff and recovery when a production environment or quota is unavailable. Preserve creative intent and ProjectOS canonical state.
-version: 1.0.0
-updated: 2026-12-10
+version: 1.0.1
+updated: 2026-12-21
 ---
-# Creative Pipeline Protocol · 1.0
+# Creative Pipeline Protocol · 1.0.1
 创意生产协议：创意 → 技术转译 → 执行 → 审片 → 经验回流。
 
 ## 1. 适用范围与优先级
@@ -45,6 +45,8 @@ updated: 2026-12-10
 ### B. EXECUTION_BRIEF（本地 Work / 简并技术导演 → 执行者）
 沿用既有 PROJECT_ID + DELTA + TASK + ACCEPTANCE + 必要 AUTH_SCOPE；附真实环境预检、可复用资产与具体路径/版本、相关 Skill 链接、工具与执行顺序、目标交付规格、测试与审片方法、阻塞与允许的替代。实际视频任务按 runtime-dispatcher/SKILL.md 选每镜头后端，不为了使用某工具制造需求。执行提示词可以直接交给目标环境，不把未核实路径或工具写成事实。只读必要上下文，不复述完整聊天史。
 
+薇纷芳橙 B 站正片交接时，按[OPS-01 片中互动与片尾致谢](../../projects/OPS-01_B站运营发布.md#片中互动与片尾致谢)标明一次关注与三连的具体剧情落点、表达方式和片尾充电成员谢词。给独立执行端的任务书直接带上这两处内容，不依赖共享聊天记忆。
+
 ### C. SYNC_BACK / 接棒（执行者 → 控制面 / 下一节点）
 沿用 RESULT / CHANGED / TEST / OPEN / NEXT / SYNC_BACK。记录实际执行节点、对应代码 commit/工程版本、素材及产物位置、已验证范围、未通过项、最近成功可恢复点、必要资源事实。NEXT 唯一且具体。只在相关状态改变时同步 PROJECT_HOME。已成功的部分默认复用，不从头做。交接时确认现有写入者停止或分配互不冲突的模块，避免覆盖未提交更改；新执行者核验当前真源、可读资产、依赖与验收，再继续未完成项。子代理成果由主执行者统一核验，不能把子任务启动/报告当成成品。
 
@@ -68,4 +70,5 @@ updated: 2026-12-10
 - 需要说明混叠时，同一可复现规则纹样对照「直接近邻缩小」与「低通再缩小」。抽查字幕避让、成片边界和实测音轨；完整解码不等于全片视觉审阅或真人听审。只同步公共技术经验，私有原图、录音、审片入口和评委数据不进公开仓。
 
 ## CHANGES
+- 2026-12-21 v1.0.1：在频道正片交接中明确互动落点和片尾充电致谢，其他项目沿用原要求。
 - 2026-12-10 v1.0：根据用户确认的 Chat → 本地 Work → Codex 主链路、Grace 独立备用执行与并行长期工作，以及 Chat Pro 简并路径，建立可跨端恢复的协作协议。与现行 Runtime Dispatcher/执行合同/三端规则兼容。
