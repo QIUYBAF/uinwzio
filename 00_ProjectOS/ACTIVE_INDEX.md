@@ -15,7 +15,7 @@
 | CT-01 | 她们仍在旅行 | ACTIVE；《少女终末露营》V3谱系稿已于12/2公开（BV1uokvzgESW）；V4R是后续候选，仍待修16:9封面/审片；相对论BV1WJk9z7E2f已于12/8 19:00公开；SIGNPOST路标BV1f2UGzuEH5已于12/17 19:00公开，发布版本映射待核 | [入口](projects/CT-01_她们仍在旅行.md) |
 | CT-02 | 结束乐队×Minecraft | WAITING；备案候选「波奇的自动登场装置」30–45秒短篇；未激活 | [入口](projects/CT-02_结束乐队xMinecraft.md) |
 | CT-03 | 纯手绘 / 插画 | 手绘主线WAITING；ARISU BV11jULz4EoM已于12/19 20:00公开，上传母版/验收待核；HALF-A-BEAT代码壁纸实验BV1uKUwzoE4Y已于12/15 19:00公开，版本映射/验收待核；MASUMI-WIND具体版本待核，不自动恢复主线 | [入口](projects/CT-03_纯手绘插画.md) |
-| CT-05 | AI拟人百合 | ACTIVE；《今天我先牵》V01.1已有1080p30双语审片、字幕与双比例封面，待主创验收和发布包终检；《如果可以》V03仅限私下审片，公开发行授权未取得；ONE-LIGHT-YEAR BV15QUYz4E11已于12/18 20:30公开并转交付，上传母版哈希仍UNSYNCED；SLEEP-POD映射保持OPEN但不占本周唯一NEXT | [入口](projects/CT-05_AI拟人百合.md) |
+| CT-05 | AI拟人百合 | ACTIVE；CAT-CHECK V04 已终审通过、定时待发布，计一条已安排库存；《今天我先牵》V01.1已有1080p30双语审片、字幕与双比例封面，待主创验收和发布包终检；《如果可以》V03仅限私下审片，公开发行授权未取得；ONE-LIGHT-YEAR BV15QUYz4E11已于12/18 20:30公开并转交付，上传母版哈希仍UNSYNCED；SLEEP-POD映射保持OPEN但不占本周唯一NEXT | [入口](projects/CT-05_AI拟人百合.md) |
 | CT-06 | 七智秘闻录 | ACTIVE / READY（赛前采访准备阶段；正式赛果未核） | [入口](projects/CT-06_七智秘闻录.md) |
 | IP-01 | 异象研究 | WAITING | [入口](projects/IP-01_异象研究.md) |
 
