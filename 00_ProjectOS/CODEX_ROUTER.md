@@ -1,6 +1,6 @@
 # CODEX ROUTER — 最小启动路由
 
-**UPDATED:** 2026-11-05
+**UPDATED:** 2026-12-26
 
 **目标：** 让 Codex 用最少必要上下文进入正确项目。这里是执行路由，不是另一份制度手册。
 
@@ -25,6 +25,7 @@
 | OPS-01 | `00_ProjectOS/projects/OPS-01_B站运营发布.md` | ProjectOS + Drive 发布交付 |
 | SW-01 | `00_ProjectOS/projects/SW-01_AgentCut.md` | `AgentCut/` |
 | SW-02 | `00_ProjectOS/projects/SW-02_RNGtuber.md` | PROJECT_HOME 指定的 GitHub/本地代码路径 |
+| LAB-WD02 | `00_ProjectOS/projects/LAB-WD02_水滴实验.md` | `00_ProjectOS/research/LAB-WD02/`，R2 为研究附录 |
 
 ## 2. 最小启动路径
 
