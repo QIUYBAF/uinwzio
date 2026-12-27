@@ -1,9 +1,9 @@
 # AGENTS.md — ProjectOS execution rules
-Updated 2026-12-14 · Bare policy filenames refer to `00_ProjectOS/`.
+Updated 2026-12-28 · Bare policy filenames refer to `00_ProjectOS/`.
 
 ## Minimal startup route
 
-1. Known ID → its single `00_ProjectOS/projects/<PROJECT_ID>_*.md` (PROJECT_HOME). Start with identity, constraints, current handoff and the task's source. For a name use `CODEX_ROUTER.md`. Use `ACTIVE_INDEX.md` for ambiguity or scheduling. Full ProjectOS README and `REPOSITORY_MAP.md` are for governance, cross-project conflicts or recovery.
+1. Known ID → its PROJECT_HOME under `00_ProjectOS/projects/`. If several files share the prefix, use the exact `CODEX_ROUTER.md` target. Start with identity, constraints, current handoff and the task's source. For a name use `CODEX_ROUTER.md`. Use `ACTIVE_INDEX.md` for ambiguity or scheduling. Full ProjectOS README and `REPOSITORY_MAP.md` are for governance, cross-project conflicts or recovery.
 2. Read only task files and applicable rules once per unchanged version. Look up a section or diff before full history. Keep long logs, raw data and assets at source. Filter locally to relevant rows, error excerpts, paths and verification. Expand for missing context, risks or conflicts.
 3. Search known path → project → active workspace → recovery only if missing or contradictory. Stop once HOME, task, acceptance and targets are clear. Never enumerate roots to rediscover known locations.
 
@@ -40,4 +40,4 @@ Prefer the lightest adequate available approach within user choices. Reuse valid
 
 ## End-of-session protocol
 
-Verify actual writes. Update HOME for durable changes only. Report or record `RESULT / CHANGED / TEST / OPEN / NEXT / SYNC_BACK` compactly. One concrete NEXT. Sync only new durable facts, no transcript.
+Verify actual writes. Update HOME for durable changes only. Report or record `RESULT / CHANGED / TEST / OPEN / NEXT / SYNC_BACK` compactly. One concrete NEXT or NONE if finished. Follow `CODEX_SYNC_BACK_TEMPLATE.md` when needed. Sync only new durable facts, no transcript. Private links and IDs stay in private handoffs.

@@ -1,6 +1,6 @@
 # Project OS v1.4 — 统一工作制度
 
-**UPDATED:** 2026-12-22
+**UPDATED:** 2026-12-28
 
 > 目标：让 ChatGPT / Codex / 本地 / Google Drive / Library / GitHub / B站之间只传递最小必要信息，同时优化执行效率、AI额度、状态同步、关键素材保全及本地网络流量。素材安全、授权、隐私及已确认的交付质量是硬约束；不以节省资源为由丢弃唯一资产或降低交付标准。
 
@@ -14,14 +14,11 @@
 
 平台详细路由与文件命名以 `FILE_NAMING_AND_ROUTING.md` 和 `STORAGE_AND_RETENTION.md` 为准。
 
-### 固定入口（2026-11-05 已核实，不复制动态状态）
+### 从哪里接手
 
-- [GitHub ProjectOS / PROJECT_HOME](https://github.com/QIUYBAF/uinwzio/tree/master/00_ProjectOS) — 制度、状态与版本真源。
-- [Drive `00_项目管理` 原入口](https://docs.google.com/document/d/1wrZrRe_GXP7NxmqMgzMuZeK_16dBy6fvLv6paMZ4bK8/edit) — 大型交付的薄路由入口；它不另存规则全文。
-- [Library `00_START_HERE`](https://chatgpt.com/library?file_id=libfile_4869920654f48191a751954787f03736&account_id=personal) — AI 快速入口；动态状态以 GitHub 为准。
-- [Drive OPS-01 唯一数据台账](https://drive.google.com/file/d/1sj-g2T_yjGA7ErlBJb4VJN2tNhoHZflG/view) — B站已发布作品、阶段快照与待采队列；不要在入口摘要造第二份台账。
-
-维护时只在这些固定身份实际变化时更新链接。客户端本机资产、Drive 交付、Library 摘要、GitHub 状态不得因名称相近而互相覆盖。
+- 有编号先查对应的 [PROJECT_HOME](projects/)。同号附录按[直达表](CODEX_ROUTER.md)消歧。安排先后查[状态板](ACTIVE_INDEX.md)。
+- 授权账号在 Drive 的 `00_项目管理` 打开 `PROJECT_OS_入口（制度真源见GitHub）`。该页保留 Library 快速入口、OPS-01 唯一运营台账、协作记录与制片入口。只找工作卡时可在 Library 查 `00_START_HERE`。
+- 公开仓库只写可公开的稳定名称、相对路径与结论。私有直链、文件和页面 ID、原始回执留在对应私有入口。迁移入口前先验证新位置，保留原有权限。
 
 ### 主创素材（Creator Assets）
 
@@ -42,7 +39,7 @@ ChatGPT 云端项目/个人上下文与 Codex 的项目线程、repo 和本地�
 
 只有 PROJECT_HOME 缺失、不可访问或首次建立项目时才需要较完整 HANDOFF。正常后续会话不要重复整个聊天历史。
 
-**聊天记忆不是项目状态真源。** 每日整理器、Codex、新对话和其他 Agent 不得只根据聊天历史、时间戳或“看起来像最终版”来推断状态。
+**项目状态查项目卡与实际证据。** 维护端、Codex、新对话和其他 Agent 不得只根据聊天历史、时间戳或“看起来像最终版”来推断状态。
 
 ## 3. 项目编号与跨端命名
 
@@ -58,13 +55,13 @@ ChatGPT group、Codex 本地目录、Drive 文件夹、GitHub 项目卡都以同
 正式上传文件使用：
 `<PROJECT_ID>__<TRACK>__<MODULE>__<ROLE>[__<SPEC>].<ext>`
 
-TRACK 表示业务分支/期数/子项目，不是 Git branch。上传前必须先完成 canonical rename；未能确定归属的文件只能进入 `99_待整理` 并标 `UNASSIGNED / NEEDS-HUMAN`。
+TRACK 表示业务分支/期数/子项目，不是 Git branch。上传前必须先完成 canonical rename；未能确定归属的新输入只能进入 `99_待整理` 并标 `UNASSIGNED / NEEDS-HUMAN`。
 
 ## 4. 状态机
 
 项目业务状态：`ACTIVE / WAITING / DONE / ARCHIVE`。
 
-- ACTIVE：本周真的会推进；本周候选主项目最多 3 个，同时只开 1 个重制作，另可有 1 个轻量手绘备选。
+- ACTIVE 表示有明确的推进范围。排期按最近一次已确认的周决策，候选主项目最多 3 个，同时只开 1 个重制作，另可有 1 个低负担备选。运营维护、赛前就绪等须注明范围，不能凭 ACTIVE 开工。跨周保留原交接，不自动生成新一周的安排。
 - WAITING：保留但不主动消耗算力。
 - DONE：已完成，等待发布/复盘/收尾。
 - ARCHIVE：停止搜索，除非明确恢复。
@@ -85,7 +82,7 @@ PROJECT_HOME 控制在约 100 行以内，只记录：
 1. 项目目标与观众/用户承诺
 2. 固定风格或不可破坏约束
 3. 当前业务状态与必要同步状态
-4. 当前唯一 ACTIVE / NEXT
+4. 当前主交付和唯一 NEXT，等待中的项目写触发条件
 5. 标准工作流
 6. 完成定义（DoD）
 7. 文件真源位置
@@ -97,30 +94,15 @@ PROJECT_HOME 控制在约 100 行以内，只记录：
 
 ## 6. 标准交接协议
 
-正常 ChatGPT → Codex 只需：
-- `PROJECT_ID`
-- `DELTA`：本轮新增/变化信息，没有则 `none`
-- `TASK`
-- `ACCEPTANCE`：验收标准
+[开工交接](CODEX_HANDOFF_TEMPLATE.md)沿用 `PROJECT_ID + DELTA + TASK + ACCEPTANCE`。外部动作补一句 `AUTH_SCOPE`，只传已有授权和仍需审批的关口。已有同一作品、版本和目标的在途工作时，先核对原负责人和已交结果，直接续做差异。
 
-Codex / 本地 → 控制面使用：
-- `RESULT`
-- `CHANGED`
-- `TEST`
-- `OPEN`
-- `NEXT`
-- `SYNC_BACK`
+[收尾回传](CODEX_SYNC_BACK_TEMPLATE.md)沿用 `RESULT / CHANGED / TEST / OPEN / NEXT / SYNC_BACK`。沿用原交接或回执，简单修改可用一句话。不同检查人给出的建议先留在各自记录，只有项目卡的 NEXT 表示当前接续动作。没有后续事项可写 `NONE`。
 
 ### Write-before-exit
-只要一次执行**改变了项目状态、生成/替换了关键资产或交付物**，结束前必须：
-1. 确认 Project ID / Track / Module / Role；
-2. 在本地先改成 canonical filename；
-3. 按平台路由上传到 GitHub / Drive 的 canonical 位置；
-4. 验证关键最终文件真实存在；
-5. 回写 SYNC_BACK，记录最终文件名、实际位置、测试结果与唯一 NEXT；
-6. STATUS / NEXT / 固定规则改变时同步 PROJECT_HOME。
 
-若上传、权限或连接失败，则明确标记 `UNSYNCED`；不得只在聊天里说“已经完成”。
+1. **有实质变化才回写。** 交付前核对项目、用途、版本和命名。按既有授权和保留规则保存必要产物，回读目标、版本与访问范围。只同步发生变化的事实。状态、NEXT 或长期规则改变时更新对应项目卡。
+2. **先说明查了哪一份。** 先按作品、版本、用途对照交付清单与原回执。只看过某个目录，或发现跳号，就写“本处未见”并查负责端。清单明确要求且在应交位置核实缺少，才判该项缺件。未核实的验收项继续保留，必要检查未通过不能放行。
+3. **分清完成与同步。** 例如本地已核、私有交接已回读、母版未归档可同时成立。必要同步失败保全原件并标 `UNSYNCED`，写明待补位置和下一步。未要求复制的工作副本不触发上传。投稿与换源按[发布流程](workflows/PUBLISH.md)核对。
 
 ## 7. 文件生命周期
 
@@ -210,13 +192,13 @@ AI 接手已有项目时：
 
 “每日增量”是检查最近 7 天新增/修改内容的操作方式，不代表已经存在独立的每日自动任务。实际执行以现有启用排程或用户明确的维护请求为准，详细规则见 `STORAGE_AND_RETENTION.md` 第 8 节。
 
-当前排程（Asia/Shanghai）：
+下列为制度登记的时段（Asia/Shanghai）。实际启用情况按执行端核实。
 - 每周一 11:00「B站周决策会」：项目优先级决策，并在同一轮完成 ProjectOS 完整周维护与结构检查。
 - 每周四 19:00「周中存储整理」：轻量跨平台增量整理。
 
 不另设周日全检或重复的每日维护任务；文档更新不等于创建或修改自动化。维护检查项：
 - 检查候选主项目是否超过 3 个、同时重制作是否超过 1 个；
-- 每个 ACTIVE 是否有唯一 NEXT；
+- 各项目卡的 NEXT 是否唯一，状态板有无把旧周计划、审片建议或定时记录写成新任务；
 - 检查最近新增文件是否符合 canonical filename；
 - 优先按文件名 + PROJECT_HOME 判断归属，不用聊天记忆猜测；
 - Drive/GitHub 是否出现多个“最新版”；
@@ -226,6 +208,8 @@ AI 接手已有项目时：
 - UNSYNCED 项目只报告并收敛，不自动归档/删关键文件；
 - 证据充分时可直接删除可重建、重复、过期且无引用的内容；唯一资产、当前版本和最终成品不得自动删除。
 - 无实质问题只报告 `healthy`，不为维护制造文件。
+
+修改路由、项目卡或交接模板后，可在仓库根目录运行 [`python -B 00_ProjectOS/tools/check_project_os.py`](tools/check_project_os.py)（Python 3.9+，只读）。检查根目录 README、AGENTS、制度与项目卡以及 workflows 直属 Markdown 中常见私有定位信息，核对直达表、状态板、项目卡状态、NEXT 与回传字段。只查结构，业务事实和实际权限仍由对应证据确认。日常制作无需运行。
 
 ## 12. 当前物理结构
 

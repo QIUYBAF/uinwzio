@@ -1,6 +1,6 @@
 # CODEX_HANDOFF_TEMPLATE
 
-**UPDATED:** 2026-11-05
+**UPDATED:** 2026-12-28
 
 > Purpose: bridge a ChatGPT cloud project into a Codex/local execution session without relying on shared chat history.
 > Default: use the compact handoff below with the canonical PROJECT_HOME. The full recovery template is only for first setup or when PROJECT_HOME is missing or inaccessible.
@@ -24,7 +24,7 @@ AUTH_SCOPE: <already authorized platform/account, objects, actions/destinations,
 
 AUTH_SCOPE records existing authority; it does not grant new access or remove platform approval. Reuse clear current authorization and project restrictions without reconfirming every routine step. Consult `00_ProjectOS/AGENT_EXECUTION_CONTRACT.md` when authority is ambiguous or external actions require it.
 
-Finish with `RESULT / CHANGED / TEST / OPEN / NEXT / SYNC_BACK`; sync only durable new facts to the canonical project entry.
+Finish with [RESULT / CHANGED / TEST / OPEN / NEXT / SYNC_BACK](CODEX_SYNC_BACK_TEMPLATE.md). Sync durable changes only.
 
 ## B. Full recovery handoff — first setup or unavailable PROJECT_HOME only
 
@@ -70,7 +70,7 @@ If a constraint seems genuinely harmful, do not silently replace it. Record the 
 - <single active version / branch / folder>
 
 #### Current NEXT
-- <exactly one next task>
+- <one next task with its trigger, or NONE when complete>
 
 ### 5. This Codex session: objective
 Complete the following task in this session:
@@ -138,17 +138,17 @@ At the end, report only:
 2. CHANGED — files/components changed.
 3. TEST — what was actually tested and result.
 4. OPEN — remaining known issues, if any.
-5. NEXT — one recommended next action.
-6. SYNC_BACK — concise facts ChatGPT cloud must know to update PROJECT_HOME, including canonical output filenames and exact GitHub/Drive locations.
+5. NEXT — one action with any trigger, or NONE if complete.
+6. SYNC_BACK — verified destinations and remaining gaps. Keep private links, file IDs and receipts in the authorized private handoff. Use public-safe locators in GitHub.
 
 If code was changed, commit/push it to the canonical GitHub repository when authorized and appropriate. If a large media deliverable was produced, place it in the canonical Drive ACTIVE/delivery folder. Software source or repo snapshots must not be duplicated to Drive merely for handoff.
 
 ### 10. Stop conditions
-Stop and report instead of guessing if:
+Pause only the affected step and record what is missing if:
 - a required canonical input cannot be found;
 - continuing would irreversibly destroy or replace a protected verified baseline without authorization; authorized revisions should preserve any required rollback point;
 - the task requires a major design decision not specified here;
 - the project/track/module identity of a deliverable cannot be determined reliably;
 - an external credential/permission is genuinely required.
 
-Otherwise, make reasonable implementation decisions independently and continue.
+Continue independent work in scope. Report remaining blockers and preserve unsynced work.

@@ -1,6 +1,6 @@
 # uinwzio — ProjectOS workspace
 
-本仓库承担 **ProjectOS 控制面 + 软件当前入口 + 历史 Legacy** 三种职责。正常工作只进入明确的当前区，不从根目录盲目遍历。
+[统一工作制度](00_ProjectOS/README.md)维护跨端规则。[项目路由](00_ProjectOS/CODEX_ROUTER.md)定位当前工程。历史区仅在有明确恢复或维护任务时进入。
 
 ## Codex 最短入口
 
@@ -31,6 +31,7 @@
 |---|---|---|
 | `00_ProjectOS/` | 控制面、PROJECT_HOME、制度、workflow | 精确读取，不整目录扫描 |
 | `AgentCut/` | `SW-01 AgentCut` **当前版本入口 / 协议 / 元数据**；先读 `AgentCut/README.md` 确认 latest | 对 SW-01 精确读取，不枚举历史 |
+| `CT-06_七智秘闻录/relay/` | 离线导演台，试播与正篇按项目卡区分 | CT-06 工具任务 |
 | `.github/` | Actions / CI / 仓库自动化 | 需要时 |
 | `90_Legacy/` | 明确归档的历史内容 | 否 |
 | 旧知识分类根目录 | Frozen Legacy | 否 |
@@ -45,28 +46,16 @@
 
 新内容原则上只能进入：
 - `00_ProjectOS/`：项目控制与文本真源；
-- 已登记的软件当前代码/入口目录；
+- 已登记的项目代码或工具目录；
 - `.github/`：自动化；
 - `90_Legacy/`：归档。
 
 未来新软件项目先建立项目 ID 与 PROJECT_HOME，再决定建立独立 repo 或代码目录，不直接污染根目录。
 
-## 平台职责
+## 交接与存储
 
-- **GitHub**：ProjectOS、PROJECT_HOME、当前代码/入口、少量长期技术文档、Git 历史。
-- **Google Drive**：大型素材、音视频、可执行程序、完整 handoff/source 包、最终交付。
-- **ChatGPT Library**：轻量入口、项目摘要、提示词与参考。
-- **Codex / 本地**：执行现场；跨端通过 PROJECT_HOME + DELTA/TASK/ACCEPTANCE 显式同步。
-- **B站**：发布终点与数据反馈。
-
-## 效率规则
-
-- 已知 ID 直达 PROJECT_HOME；未知 ID 才路由。
-- 一旦任务、验收标准和目标文件明确，就停止继续搜索。
-- workflow、release notes、QA、历史 notes 按需读取，不作为礼仪性必读材料。
-- 每个项目只有一个 PROJECT_HOME 和一个 NEXT，避免同一事实在多个控制文档重复维护。
-- HEAD 不保存每个小版本的独立说明；需要回溯时使用 Git history，而不是让 Codex 默认扫描考古材料。
-- 先做最小相关测试，再根据风险扩大回归。
+- GitHub 放可公开的制度、项目卡、源码与技术版本。私有文件和页面按 [ProjectOS 分工](00_ProjectOS/README.md)查找，避免在公开仓库留下私有直链或编号。
+- 已有项目沿用一份 PROJECT_HOME。按[标准交接](00_ProjectOS/README.md#6-标准交接协议)只传本轮差异，先测受改动影响的部分。版本回溯优先使用 Git 历史。
 
 ## 储存安全
 
@@ -76,6 +65,6 @@
 
 ## Legacy 与主动保留策略
 
-旧根目录正常 AI/Codex 工作不搜索、不写入。每日治理任务按 `00_ProjectOS/STORAGE_AND_RETENTION.md` 做证据化收敛：完成依赖审计后，只有具备明确历史、展示或复现价值的内容才迁入 `90_Legacy/`；无依赖、可重建且无长期价值的旧副本直接删除。
+旧根目录保持冻结。明确覆盖历史区的维护按[存储规则](00_ProjectOS/STORAGE_AND_RETENTION.md)核实依赖与保留价值。有历史、展示或复现价值的内容可迁入 `90_Legacy/`，已证实无引用、可重建且无长期价值的旧副本按授权清理。
 
 仓库长期只保留当前可运行代码、当前 Release、必要回退点、代表性里程碑与关键经验，不保存每代完整施工现场。

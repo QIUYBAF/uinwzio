@@ -1,6 +1,6 @@
 # Storage & Retention — 跨平台储存与主动断舍离规则
 
-**UPDATED:** 2026-12-21
+**UPDATED:** 2026-12-28
 
 **VERSION:** ProjectOS v1.3  
 **SCOPE:** ChatGPT Library / Google Drive / GitHub / Codex 本地
@@ -209,8 +209,7 @@ python3 00_ProjectOS/tools/check_delivery.py --master "master.mp4" --size 3840x2
 8. 对 UNSYNCED/NEEDS-HUMAN 不做破坏性整理；
 9. 只在有实际证据时更新规则。
 
-维护 Agent 不得把自己的聊天记忆当成项目事实来源。判断优先级：
-`canonical filename -> PROJECT_HOME/manifest -> 父目录 -> SYNC_BACK -> 时间戳/内容猜测`。
+维护先按[命名与路由 §8](FILE_NAMING_AND_ROUTING.md#8-增量整理)定位候选。交付或换源查原回执与实际文件。旧路径、时间戳、编号跳号和聊天记忆均不能单独证明归属、缺件或可删除。
 
 结构检查并入上述周一既有任务，不再另设周日检查。维护输出仅包括：
 `TODAY_CLEANED / SPACE_OR_NOISE_REDUCED / RULE_UPDATED / NEEDS_HUMAN`。
@@ -224,6 +223,10 @@ python3 00_ProjectOS/tools/check_delivery.py --master "master.mp4" --size 3840x2
 - Frozen Legacy 完成依赖审计后可主动删除或收敛，不因“历史”身份永久保留。
 
 ## 10. 规则变更记录
+
+### 2026-12-28 — 复核跨端缺件与投递版本
+
+审片目录可以只存预览，同一稿件也可能换源。定位顺序统一查命名与路由，判断交付版本按[发布流程](workflows/PUBLISH.md)查回执。原有保留、传输预算、授权及排程不变。
 
 ### 2026-12-21 — 复用 Drive 初检
 按用户分工在原有维护中复用同版检查，减少两端重复读包。没有改变文件归属、清理授权或定时任务。
