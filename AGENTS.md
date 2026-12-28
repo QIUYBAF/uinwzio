@@ -1,5 +1,5 @@
 # AGENTS.md — ProjectOS execution rules
-Updated 2026-12-28 · Bare policy filenames refer to `00_ProjectOS/`.
+Updated 2026-12-29 · Bare policy filenames refer to `00_ProjectOS/`.
 
 ## Minimal startup route
 
@@ -29,6 +29,8 @@ Work in `00_ProjectOS/`, existing active code roots or `.github/` per the map. F
 Discussion, review and diagnosis stay read-only. A requested change includes necessary tools, implementation, tests, verified canonical GitHub sync of public-safe code and technical organization of authorized private Drive/Library assets. Maintain validated CURRENT and invocation paths. Honor user constraints and project ACTION_SCOPE. See `AGENT_EXECUTION_CONTRACT.md` for external actions, ambiguous authority or repeated approvals (§3.1 standing technical scope, §8 costly or repeated work). Use authorized accounts, destinations and audiences only. New charges, expanded sharing/publication, irreversible risks or scope expansion need specific authorization. Respect platform approvals and denials. Never bypass them, force-push or overwrite others' changes.
 
 ## Work policy
+
+For new proposals, tradeoffs, recurring rework or changes to defaults, use `AGENT_EXECUTION_CONTRACT.md` §9. Protect the intended experience, connect subsystem success to the project goal, test a reversible change within scope and revisit the evidence. Review creator insights during existing weekly maintenance.
 
 Prefer the lightest adequate available approach within user choices. Reuse validated assets. Check changed parts first, then required integration and final quality. Preserve artistic exploration and acceptance standards. Skip duplicate runs, unchanged exports and extra reports. Stop after verified delivery.
 
