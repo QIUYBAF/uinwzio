@@ -29,6 +29,8 @@ Runtime Dispatcher 是决策规范，不是强制工具清单。AgentCut、Camer
 
 当实际制作纯程序黑白插画、1-bit 漫画背景、版画式遗迹或高反差场景资产时，按需读取 `00_ProjectOS/skills/procedural-ink-art/SKILL.md`。静态绘制优先 Python/Pillow 二值画布；动画按既有 spatial/basic 等路由合成。该 Skill 是美术与验收规程，不是已安装的统一绘图引擎；不新增强制 route kind，不自动调用图像生成模型，不改变现有系列风格。
 
+已有 Blender 模型需要重拓扑、整理边流或核验布线时，按需读取 [quad-retopology](../quad-retopology/SKILL.md)。角色头部另见 [眼口与表情检查](../quad-retopology/PROJECT_OS.md)。脚本根目录为该 Skill 所在目录。只有参考图时先完成形体制作，普通渲染无需启动重拓扑。
+
 ## 路由表
 | kind / job | 首选 → 可用替代 | 限制 |
 |---|---|---|

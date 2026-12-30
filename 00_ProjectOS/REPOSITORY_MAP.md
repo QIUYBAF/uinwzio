@@ -17,6 +17,7 @@
 - `skills/cinematic-papercraft/SKILL.md`：插画主导的电影化混合动画制作方法、镜头验收和 V3 案例；由 Runtime Dispatcher 按需调用
 - `skills/creative-pipeline/SKILL.md`：跨端创意、转译、接棒和归档协议；按需调用
 - `skills/procedural-ink-art/SKILL.md`：程序黑白插画与场景美术规程；Runtime Dispatcher 按需调用，非已安装统一引擎
+- `skills/quad-retopology/SKILL.md`：Blender 已有模型四边面重拓扑、追环和测量。角色头部见 [专项验收](skills/quad-retopology/PROJECT_OS.md)，来源 YILING0013，MIT。
 - `STORAGE_AND_RETENTION.md`：跨平台储存规则
 - `REPOSITORY_MAP.md`：本文件
 
