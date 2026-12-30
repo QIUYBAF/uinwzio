@@ -14,7 +14,7 @@
 
 | ID | 项目 | 状态与当前范围 | PROJECT_HOME |
 |---|---|---|---|
-| CT-01 | 她们仍在旅行 | ACTIVE · 低负担备选。V3 已有发布记录，V4R 仍待修 16:9 封面。量子篇②已核 V03 投递源 | [入口](projects/CT-01_她们仍在旅行.md) |
+| CT-01 | 她们仍在旅行 | ACTIVE · 低负担备选。V3 已有发布记录，V4R 仍待修 16:9 封面。量子篇②已核 V03 投递源。《红灯》12 月 30 日已公开 | [入口](projects/CT-01_她们仍在旅行.md) |
 | CT-02 | 结束乐队×Minecraft | WAITING · 保留「波奇的自动登场装置」节拍卡候选 | [入口](projects/CT-02_结束乐队xMinecraft.md) |
 | CT-03 | 纯手绘 / 插画 | WAITING · 手绘主线暂停。已发布的代码壁纸实验独立跟踪，保留未核版本 | [入口](projects/CT-03_纯手绘插画.md) |
 | CT-05 | AI 拟人百合 | ACTIVE · 既有科幻短篇精修验收。平安夜特辑与 CAT-CHECK 已见稿件，不重做；选猫短剧只计一条。《如果可以》仅限私下审片 | [入口](projects/CT-05_AI拟人百合.md) |
@@ -28,7 +28,7 @@
 | SW-01 | AgentCut | WAITING · 稳定版 [1.0.1](../AgentCut/agentcut.manifest.json)，模块独立迭代 | [入口](projects/SW-01_AgentCut.md) |
 | SW-02 | 直播角色应用（RNGtuber Legacy） | WAITING · 直播测试不自动恢复旧工程 | [入口](projects/SW-02_RNGtuber.md) |
 | LAB-WD02 | 水滴实验 002 | WAITING · 第二轮研究已交付，研究附录沿用同一项目入口 | [入口](projects/LAB-WD02_水滴实验.md) |
-| OPS-01 | B站运营与发布 | ACTIVE · 维护与回访，不占重制作位。五条新稿已核官方时间，既有节点不重复采集 | [入口](projects/OPS-01_B站运营发布.md) |
+| OPS-01 | B站运营与发布 | ACTIVE · 维护与回访，不占重制作位。《红灯》已核官方时间并登记，既有节点不重复采集 | [入口](projects/OPS-01_B站运营发布.md) |
 
 ## 尚未分配项目编号
 
