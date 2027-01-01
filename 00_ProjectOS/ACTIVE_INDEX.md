@@ -28,7 +28,7 @@
 | SW-01 | AgentCut | WAITING · 稳定版 [1.0.1](../AgentCut/agentcut.manifest.json)，模块独立迭代 | [入口](projects/SW-01_AgentCut.md) |
 | SW-02 | 直播角色应用（RNGtuber Legacy） | WAITING · 直播测试不自动恢复旧工程 | [入口](projects/SW-02_RNGtuber.md) |
 | LAB-WD02 | 水滴实验 002 | WAITING · 第二轮研究已交付，研究附录沿用同一项目入口 | [入口](projects/LAB-WD02_水滴实验.md) |
-| OPS-01 | B站运营与发布 | ACTIVE · 维护与回访，不占重制作位。《红灯》《下一场》均已核官方时间并登记，跨年信已公开，既有节点不重复采集 | [入口](projects/OPS-01_B站运营发布.md) |
+| OPS-01 | B站运营与发布 | ACTIVE · 维护与回访，不占重制作位。《红灯》《下一场》均已核官方时间并登记，跨年信与以撒双大恶灵挑战已公开，既有节点不重复采集 | [入口](projects/OPS-01_B站运营发布.md) |
 
 ## 尚未分配项目编号
 
